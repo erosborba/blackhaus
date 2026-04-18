@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { CommandPaletteControlled } from '../../components/shell/command-palette';
+import { Toaster } from '../../components/shell/toaster';
 import {
   Avatar,
   AvatarGroup,
@@ -13,6 +15,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Checkbox,
   Dialog,
   DialogBody,
   DialogContent,
@@ -32,13 +35,25 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  EmptyState,
   Input,
   Kbd,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  RadioGroup,
+  RadioGroupItem,
   Separator,
   Skeleton,
   SkeletonAvatar,
   SkeletonText,
   Spinner,
+  Switch,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
@@ -69,9 +84,15 @@ export function ComponentsShowcase() {
   const [notify, setNotify] = useState(true);
   const [compact, setCompact] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [textareaValue, setTextareaValue] = useState('');
+  const [checkA, setCheckA] = useState<boolean | 'indeterminate'>(true);
+  const [checkB, setCheckB] = useState<boolean | 'indeterminate'>('indeterminate');
+  const [plan, setPlan] = useState('pro');
+  const [switchOn, setSwitchOn] = useState(true);
 
   return (
     <TooltipProvider delayDuration={300}>
+      <Toaster />
       <div className="flex flex-col gap-10">
         {/* Buttons */}
         <Section title="Button">
@@ -403,6 +424,184 @@ export function ComponentsShowcase() {
             </span>
           </SubSection>
           <CommandPaletteControlled open={paletteOpen} onOpenChange={setPaletteOpen} />
+        </Section>
+
+        {/* Toast */}
+        <Section title="Toast (sonner)">
+          <SubSection title="Variantes">
+            <Button variant="secondary" onClick={() => toast('Mensagem enviada')}>
+              Default
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => toast.success('Lead criado', { description: 'Ana Paula · hot' })}
+            >
+              Success
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                toast.error('Falha ao sincronizar', { description: 'Tentando de novo em 10s' })
+              }
+            >
+              Error
+            </Button>
+            <Button variant="secondary" onClick={() => toast.warning('Confirme antes de arquivar')}>
+              Warning
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                toast('Lead movido para Proposta', {
+                  action: { label: 'Desfazer', onClick: () => toast('Desfeito') },
+                })
+              }
+            >
+              Com ação
+            </Button>
+          </SubSection>
+        </Section>
+
+        {/* Textarea */}
+        <Section title="Textarea">
+          <div className="grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+            <Textarea
+              placeholder="Observações sobre o lead…"
+              value={textareaValue}
+              onChange={(e) => setTextareaValue(e.target.value)}
+            />
+            <Textarea placeholder="Desabilitado" disabled rows={3} />
+            <Textarea error defaultValue="Campo com erro" />
+            <Textarea autoGrow maxRows={8} placeholder="Auto-grow (até 8 linhas)…" />
+          </div>
+        </Section>
+
+        {/* Checkbox */}
+        <Section title="Checkbox">
+          <SubSection title="Estados">
+            <label className="inline-flex items-center gap-2 text-sm text-text-primary">
+              <Checkbox checked={checkA} onCheckedChange={(v) => setCheckA(v === true)} />
+              Notificar equipe
+            </label>
+            <label className="inline-flex items-center gap-2 text-sm text-text-primary">
+              <Checkbox
+                checked={checkB}
+                onCheckedChange={(v) =>
+                  setCheckB(v === 'indeterminate' ? 'indeterminate' : v === true)
+                }
+              />
+              Parcial (indeterminate)
+            </label>
+            <label className="inline-flex items-center gap-2 text-sm text-text-secondary">
+              <Checkbox disabled />
+              Desabilitado
+            </label>
+          </SubSection>
+        </Section>
+
+        {/* Radio */}
+        <Section title="RadioGroup">
+          <SubSection title="Plano">
+            <RadioGroup value={plan} onValueChange={setPlan} className="gap-3">
+              {(['free', 'pro', 'team'] as const).map((value) => (
+                <label
+                  key={value}
+                  className="inline-flex items-center gap-2 text-sm text-text-primary"
+                >
+                  <RadioGroupItem value={value} />
+                  <span className="capitalize">{value}</span>
+                </label>
+              ))}
+            </RadioGroup>
+          </SubSection>
+        </Section>
+
+        {/* Switch */}
+        <Section title="Switch">
+          <SubSection title="Toggle">
+            <label className="inline-flex items-center gap-2 text-sm text-text-primary">
+              <Switch checked={switchOn} onCheckedChange={setSwitchOn} />
+              Receber notificações
+            </label>
+            <label className="inline-flex items-center gap-2 text-sm text-text-secondary">
+              <Switch disabled />
+              Desabilitado
+            </label>
+          </SubSection>
+        </Section>
+
+        {/* Tabs */}
+        <Section title="Tabs">
+          <SubSection title="Underline (default)">
+            <Tabs defaultValue="conversa" className="w-full max-w-lg">
+              <TabsList>
+                <TabsTrigger value="conversa">Conversa</TabsTrigger>
+                <TabsTrigger value="historico">Histórico</TabsTrigger>
+                <TabsTrigger value="notas">Notas</TabsTrigger>
+              </TabsList>
+              <TabsContent value="conversa" className="text-sm text-text-secondary">
+                Transcript da conversa aparece aqui.
+              </TabsContent>
+              <TabsContent value="historico" className="text-sm text-text-secondary">
+                Linha do tempo do lead.
+              </TabsContent>
+              <TabsContent value="notas" className="text-sm text-text-secondary">
+                Notas internas da equipe.
+              </TabsContent>
+            </Tabs>
+          </SubSection>
+          <SubSection title="Segmented">
+            <Tabs defaultValue="dia" variant="segmented">
+              <TabsList>
+                <TabsTrigger value="dia">Dia</TabsTrigger>
+                <TabsTrigger value="semana">Semana</TabsTrigger>
+                <TabsTrigger value="mes">Mês</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </SubSection>
+        </Section>
+
+        {/* Popover */}
+        <Section title="Popover">
+          <SubSection title="Content anchored">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="secondary">Filtrar</Button>
+              </PopoverTrigger>
+              <PopoverContent align="start">
+                <div className="flex flex-col gap-3">
+                  <div className="text-xs font-medium uppercase tracking-wide text-text-tertiary">
+                    Temperatura
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    {['Frio', 'Morno', 'Quente'].map((t) => (
+                      <label key={t} className="inline-flex items-center gap-2 text-sm">
+                        <Checkbox />
+                        {t}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
+          </SubSection>
+        </Section>
+
+        {/* EmptyState */}
+        <Section title="EmptyState">
+          <div className="max-w-lg">
+            <EmptyState
+              icon={<DotIcon />}
+              title="Nenhum lead ainda"
+              description="Novos leads aparecem aqui assim que alguém iniciar uma conversa no WhatsApp."
+              action={<Button size="sm">Importar CSV</Button>}
+              secondaryAction={
+                <Button size="sm" variant="ghost">
+                  Ver demo
+                </Button>
+              }
+            />
+          </div>
         </Section>
 
         {/* Spinner */}

@@ -9,6 +9,7 @@ import { PageTransition } from './page-transition';
 import { ShellProvider } from './shell-context';
 import { ShortcutsDialog } from './shortcuts-dialog';
 import { Sidebar } from './sidebar';
+import { Toaster } from './toaster';
 import { Topbar } from './topbar';
 
 function ShellInner({ children }: { children: ReactNode }) {
@@ -25,6 +26,7 @@ function ShellInner({ children }: { children: ReactNode }) {
       </div>
       <CommandPalette />
       <ShortcutsDialog />
+      <Toaster />
     </div>
   );
 }

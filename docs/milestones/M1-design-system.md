@@ -30,18 +30,18 @@
 ### 2. Componentes primitivos
 - [x] **Button** — primary, secondary, ghost, danger, icon × sm/md/lg, loading, asChild (Slot)
 - [x] **Input** — h-9, startSlot/endSlot, disabled, error (aria-invalid)
-- [ ] **Textarea** — auto-grow
+- [x] **Textarea** — auto-grow via scrollHeight, `maxRows` opcional
 - [ ] **Select / Combobox** — single/multi, busca, command-style
-- [ ] **Checkbox**, **Radio**, **Switch**
+- [x] **Checkbox**, **Radio**, **Switch** (Radix wrappers)
 - [x] **Badge** — 6 variantes (neutral/brand/success/warning/danger/info) × sm/md + dot
 - [x] **Avatar** — sizes sm/md/lg/xl, fallback com iniciais (palette determinística) + `AvatarGroup` com overflow
 - [x] **Card** — default, interactive, flat + composition (Header/Title/Description/Body/Footer)
 - [x] **Dialog** — Radix wrapper com Overlay blur + Header/Body/Footer + close button; **Sheet**, **Drawer** pendentes
-- [x] **Tooltip** — Radix wrapper, delay 300ms, arrow opcional; **DropdownMenu** — Radix wrapper (item, separator, shortcut, sub, checkbox); **Popover**, **ContextMenu** pendentes
-- [ ] **Tabs** — segmented + underline
-- [ ] **Toast** com sonner
+- [x] **Tooltip** — Radix wrapper, delay 300ms, arrow opcional; **DropdownMenu** — Radix wrapper (item, separator, shortcut, sub, checkbox); **Popover** — Radix wrapper com `arrow` opcional; **ContextMenu** pendente
+- [x] **Tabs** — segmented + underline (Radix wrapper com context pra variante)
+- [x] **Toast** com sonner (via `Toaster` em `apps/web/src/components/shell/toaster.tsx`, tokens do DS)
 - [x] **Skeleton** — base + `SkeletonText` (linhas) + `SkeletonAvatar`; card/list-item compõem a partir da base
-- [ ] **EmptyState** — ilustração + título + texto + CTA
+- [x] **EmptyState** — icon + title + description + action/secondaryAction (em `@blackhaus/ui` shell)
 - [x] **Kbd**
 - [x] **Separator** — horizontal/vertical + opcional label; **ScrollArea** pendente
 - [x] **Spinner** (SVG, sizes sm/md/lg, currentColor); **ProgressBar** pendente
@@ -71,7 +71,7 @@
 - [x] Sidebar collapse animation (width + labels via Framer Motion)
 - [x] MobileNav slide + overlay fade (AnimatePresence)
 - [ ] Skeleton → conteúdo com fade _(quando dados reais entrarem)_
-- [ ] Toast in/out _(depende de Toast primitivo, ainda não feito)_
+- [x] Toast in/out via sonner (integrado na CommandPalette — items "Criar" disparam `toast.success`)
 
 ### 7. Atalhos de teclado
 - [x] `⌘K` / `Ctrl+K` — abre CommandPalette

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
+import { toast } from 'sonner';
 import {
   CalendarPlus,
   FileText,
@@ -101,7 +102,9 @@ function CommandPaletteContent({
 
   const runCreateMock = (label: string) => {
     close();
-    console.log(`[CommandPalette] ação mock: ${label}`);
+    toast.success(`${label} criado`, {
+      description: 'Ação mock — integração real vem em M3+',
+    });
   };
 
   return (

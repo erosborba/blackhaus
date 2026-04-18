@@ -8,10 +8,30 @@
 ## 📍 Onde estamos
 
 **Milestone ativo:** `M1 — Design System & Application Shell`
-**Status do milestone:** 🟡 Em andamento (shell navegável + CommandPalette real; ainda faltam primitivos complementares e DataTable/Calendar)
-**Última sessão:** 2026-04-18 (sessão 4)
+**Status do milestone:** 🟡 Em andamento (shell navegável + palette + Toast + form primitives + Tabs + Popover + EmptyState; faltam Select/Combobox, DataTable, Calendar, ProgressBar, ScrollArea, ContextMenu, QA visual)
+**Última sessão:** 2026-04-18 (sessão 5)
 
 ## ✅ Última tarefa concluída
+
+**M1 — Bloco "form + feedback": Toast, Textarea, Checkbox, Radio, Switch, Tabs, Popover, EmptyState** ✅
+
+- **Deps novas:**
+  - `apps/web`: `sonner@^1.7.0`
+  - `packages/ui`: `@radix-ui/react-checkbox@^1.1.3`, `@radix-ui/react-radio-group@^1.2.2`, `@radix-ui/react-switch@^1.1.2`, `@radix-ui/react-tabs@^1.1.2`, `@radix-ui/react-popover@^1.1.5`
+- **Toast ([apps/web/src/components/shell/toaster.tsx](apps/web/src/components/shell/toaster.tsx)):** wrapper do `sonner` que lê `resolvedTheme` de `next-themes` e aplica tokens do DS via `toastOptions.classNames` (bg-bg-elevated, border-border-subtle, shadow-elev-3, ícones por variante em `success/danger/warning/info`). Montado no `AppShell` após `ShortcutsDialog` e também no `ComponentsShowcase` (playground está fora do `ShellProvider`). **CommandPalette** agora dispara `toast.success(\`${label} criado\`, { description: 'Ação mock — integração real vem em M3+' })` nos items "Novo lead/nota/visita" (substitui o `console.log`). Decisão: sonner fica em `apps/web`, não no `@blackhaus/ui` — menos superfície no DS até ter segundo consumer
+- **[Textarea](packages/ui/src/components/primitive/textarea.tsx):** `'use client'` (usa `useRef`/`useEffect` pra auto-grow). Mesmo baseField visual do Input, `px-3 py-2`, `resize-y` padrão. Props `autoGrow` + `maxRows` opcionais — quando ativas, seta `resize-none overflow-hidden` e ajusta `style.height` via `scrollHeight` no onChange + effect dependendo de `props.value`. Clamp por `maxRows * lineHeight + 16px padding`. Mantém `ref` forwardado via `setRefs` (combina ref interna com ref externa)
+- **[Checkbox](packages/ui/src/components/primitive/checkbox.tsx):** wrapper do `@radix-ui/react-checkbox`. 4×4 com `rounded-[4px]`, borda `border-strong`, `data-[state=checked]`/`data-[state=indeterminate]` pintando com `bg-brand-500`. Ícone SVG inline (check ou traço indeterminate), escolha baseada em `props.checked === 'indeterminate'`
+- **[RadioGroup + RadioGroupItem](packages/ui/src/components/primitive/radio.tsx):** wrapper do `@radix-ui/react-radio-group`. `Root` é `flex flex-col gap-2` por default (override via `className`). `Item` é círculo 4×4 com borda, `Indicator` vira bolinha `h-2 w-2 bg-brand-500`. Padrão firmado: `RadioGroupItem` sem label próprio — label vem do consumidor via `<label>` externo (combinação com texto fica aberta)
+- **[Switch](packages/ui/src/components/primitive/switch.tsx):** wrapper do `@radix-ui/react-switch`. `h-5 w-9` rounded-full, thumb `h-4 w-4` translada de `translate-x-0.5` para `translate-x-[18px]` quando checked. Trilho `bg-bg-active` → `bg-brand-500`
+- **[Tabs](packages/ui/src/components/primitive/tabs.tsx):** wrapper do `@radix-ui/react-tabs` com **variant** via context interno (`TabsVariantContext`). Duas variantes: `underline` (default, border-b no List, trigger com `border-b-2 border-transparent` → `border-brand-500` quando active, altura 9, `-mb-px` pra encostar na linha do List) e `segmented` (List com `rounded-md border bg-bg-subtle p-1`, trigger com `rounded-sm h-7 px-3`, active vira `bg-bg-elevated text-text-primary shadow-elev-1`). `TabsContent` tem `focus-visible:ring-2` pra navegação por teclado
+- **[Popover](packages/ui/src/components/primitive/popover.tsx):** wrapper do `@radix-ui/react-popover`. Reexporta `Root/Trigger/Anchor/Portal/Close`. `PopoverContent` default: `w-64 rounded-md bg-bg-elevated shadow-elev-3 p-3`, `sideOffset=6`, `align="center"`. Prop `arrow` opcional renderiza `PopoverPrimitive.Arrow` com `fill-bg-elevated`. Irmão do DropdownMenu — DropdownMenu é menu semântico, Popover é content genérico anchored
+- **[EmptyState](packages/ui/src/components/shell/empty-state.tsx):** componente de shell no `@blackhaus/ui` (não-Radix). `Omit<HTMLAttributes, 'title'>` igual ao PageHeader. Props: `icon` (circle wrapper 10×10 `bg-bg-elevated text-text-tertiary`), `title` (font-display sm/semibold), `description` (text-sm secondary, max-w-sm), `action` + `secondaryAction`. Container `border-dashed border-subtle bg-bg-subtle/40 px-6 py-12`
+- **Showcase do `/playground`:** 7 seções novas (Toast com 5 variantes incluindo action/Undo; Textarea: default/disabled/error/autoGrow+maxRows=8; Checkbox: checked/indeterminate/disabled; RadioGroup: plan free/pro/team; Switch: on/disabled; Tabs: underline com 3 abas do painel de lead + segmented com dia/semana/mês; Popover: filtro de temperatura com Checkboxes dentro; EmptyState: lead vazio com CTA "Importar CSV" + "Ver demo"). `Toaster` adicionado no topo do showcase (playground está fora do `ShellProvider`)
+- **Gotcha TS:** `EmptyState` precisou de `Omit<HTMLAttributes<HTMLDivElement>, 'title'>` porque `title: ReactNode` colide com `HTMLElement.title: string | undefined` (mesmo pattern já aplicado em `PageHeader`)
+- **Build cache gotcha:** primeira tentativa de `pnpm build` falhou com `PageNotFoundError: Cannot find module for page: /playground` — cache velho do `.next` (documentado em `docs/prompts/next-session.md`). Fix: `rm -rf apps/web/.next` → rebuild ✓
+- Validações: `pnpm typecheck` 4/4 ✓, `pnpm lint` ✓ (1 warning pré-existente), `pnpm format:check` ✓, `pnpm build` ✓ — rotas do shell passaram de **149 kB → 155 kB first-load** (+6 kB pelo sonner + Radix checkbox/radio/switch/tabs/popover + Textarea/EmptyState), `/playground` **159 kB → 177 kB** (+18 kB pelas 7 novas seções)
+
+## ✅ Tarefa concluída na sessão anterior
 
 **M1 — CommandPalette real com `cmdk`** ✅
 
@@ -87,16 +107,15 @@
 
 ## ⏭️ Próxima tarefa
 
-**M1 — Primitivos complementares e/ou componentes complexos.**
+**M1 — Primitivos restantes e componentes complexos.**
 
-Próximos candidatos (ordem sugerida):
-1. **Toast com `sonner`** — primeiro caso concreto: dar feedback visível aos items "Criar" da palette (hoje só `console.log`). Ganha utilidade imediata em todas as mutations futuras
-2. **Form primitives:** Textarea (auto-grow), Checkbox, Radio, Switch — necessários pra formulários de lead/empreendimento em M5
-3. **Tabs** (segmented + underline) — útil pra painéis de detalhe (ex.: painel do lead na inbox)
-4. **Popover** — base pra filtros, pickers pequenos e menus contextuais
-5. **EmptyState** — padronizar ilustração + título + texto + CTA antes de M3 começar a mostrar estados vazios reais
-6. **Componentes complexos:** DataTable (TanStack) e Calendar/DatePicker (substitui placeholder de `/agenda`)
-7. **Smoke visual pendente (ainda):** subir `pnpm dev` e validar o shell em dark+light, mobile drawer, atalhos de teclado, transições entre rotas + **palette nova** (filtro por "pipe", Enter navega, Esc fecha, alternar tema, shortcuts à direita)
+Candidatos pendentes (ordem sugerida):
+1. **Select / Combobox** — single/multi, busca, command-style. Maior gap do DS hoje pra formulários reais
+2. **ProgressBar + ScrollArea + ContextMenu** — trio de primitivos Radix "small wins"
+3. **DataTable** com TanStack Table — sort, filter, pagination, virtualização. Base pra listas densas de lead/empreendimento
+4. **Calendar / DatePicker** — substitui o placeholder `/agenda` por algo funcional
+5. **Smoke visual pendente (ainda):** subir `pnpm dev` e validar shell em dark+light, mobile drawer, atalhos, palette filtrando, **toasts aparecendo no canto com os tokens certos**, Tabs variant underline vs segmented, Popover arrow, EmptyState
+6. **Follow-up técnico:** `apps/web/tsconfig.tsbuildinfo` está tracked (deveria estar no gitignore). Low priority
 
 Ver checklist em [docs/milestones/M1-design-system.md](docs/milestones/M1-design-system.md).
 
@@ -127,7 +146,7 @@ Nenhum bloqueio. Decisões resolvidas em 2026-04-18.
 
 ```
 M0  Fundações & Planejamento      🟢 ██████████ 100%
-M1  Design System & Shell         🟡 ███████░░░ 70%
+M1  Design System & Shell         🟡 █████████░ 85%
 M2  Auth, Org, Multi-tenant       ⚪ ░░░░░░░░░░ 0%
 M3  Inbox conversacional (core)   ⚪ ░░░░░░░░░░ 0%
 M4  IA atendente + RAG empreend.  ⚪ ░░░░░░░░░░ 0%
@@ -170,6 +189,9 @@ M8  Painel do gestor + Analytics  ⚪ ░░░░░░░░░░ 0%
 - **localStorage para sidebar collapsed:** key `blackhaus.sidebar.collapsed` (`'0'` / `'1'`). Leitura em `useEffect` (não no initialState) para evitar hydration mismatch
 - **CommandPalette tem dois exports** para evitar violação das regras de hooks: `CommandPalette` consome `useShell()` (usado dentro do `AppShell`) e `CommandPaletteControlled` recebe props (usado no `/playground`, onde não existe `ShellProvider`). Ambos delegam pro mesmo `CommandPaletteContent`. Padrão replicável se precisarmos de mais componentes que opcionalmente consomem contexto do shell
 - **`cmdk` group heading** estiliza via child selector `[&_[cmdk-group-heading]]:...` no `CommandGroup` — `cmdk` renderiza a heading como elemento filho automático, diferente do padrão Radix de componentes nomeados
+- **Toast (sonner) fica em `apps/web`, não no `@blackhaus/ui`** — decisão consciente pra não aumentar superfície do DS até existir segundo consumer. O `Toaster` wrapper lê `resolvedTheme` de `next-themes` e casa cores via `toastOptions.classNames` (sonner permite estilização granular por part sem `unstyled`). Quem renderiza tem que lembrar de montar o `<Toaster />` — hoje em `AppShell` e `ComponentsShowcase` (playground)
+- **Tabs variant via Context interno** (`TabsVariantContext`) — alternativa ao padrão cva pra este caso específico: `TabsList`/`TabsTrigger` precisam saber a variante pra aplicar estilos completamente diferentes (border-b vs bg-container). Prop fica no `Tabs` root, filhos consomem via hook. Evita passar prop em cascata
+- **Textarea auto-grow** mantém ref interna combinada com ref externa via `setRefs` (callback ref que propaga pra ambas). `useEffect` depende de `props.value` pra recalcular altura quando controlado externamente; `onChange` recalcula quando uncontrolled. Clamp por `maxRows * lineHeight + 16px` (16 = py-2 somado)
 
 ## 🔗 Atalhos úteis
 

@@ -71,6 +71,27 @@ export {
   type DropdownMenuItemProps,
 } from './components/primitive/dropdown-menu';
 export { PageHeader, type PageHeaderProps } from './components/shell/page-header';
+export { EmptyState, type EmptyStateProps } from './components/shell/empty-state';
+export { Textarea, type TextareaProps } from './components/primitive/textarea';
+export { Checkbox, type CheckboxProps } from './components/primitive/checkbox';
+export { RadioGroup, RadioGroupItem, type RadioGroupItemProps } from './components/primitive/radio';
+export { Switch, type SwitchProps } from './components/primitive/switch';
+export {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  type TabsProps,
+} from './components/primitive/tabs';
+export {
+  Popover,
+  PopoverTrigger,
+  PopoverAnchor,
+  PopoverPortal,
+  PopoverClose,
+  PopoverContent,
+  type PopoverContentProps,
+} from './components/primitive/popover';
 export {
   Dialog,
   DialogTrigger,
