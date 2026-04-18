@@ -8,10 +8,24 @@
 ## 📍 Onde estamos
 
 **Milestone ativo:** `M1 — Design System & Application Shell`
-**Status do milestone:** 🟡 Em andamento (shell navegável + palette + Toast + form primitives + Tabs + Popover + EmptyState; faltam Select/Combobox, DataTable, Calendar, ProgressBar, ScrollArea, ContextMenu, QA visual)
-**Última sessão:** 2026-04-18 (sessão 5)
+**Status do milestone:** 🟡 Em andamento (shell navegável + palette + Toast + form primitives + Tabs + Popover + EmptyState + Select single; faltam Combobox, DataTable, Calendar, ProgressBar, ScrollArea, ContextMenu, QA visual)
+**Última sessão:** 2026-04-18 (sessão 6)
 
 ## ✅ Última tarefa concluída
+
+**M1 — Select (single) primitivo** ✅
+
+- **Dep nova em `@blackhaus/ui`:** `@radix-ui/react-select@^2.1.5`
+- **[Select](packages/ui/src/components/primitive/select.tsx)** — thin wrapper do Radix. Reexporta `Root/Group/Value/Portal/Icon`; estiliza `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem`, `SelectSeparator`. Ícone chevron embutido no Trigger via `SelectPrimitive.Icon asChild`
+- **SelectTrigger:** casa visualmente com `Input` (h-9, `rounded-md`, `bg-bg-subtle`, border `border-default`, `hover:border-strong`, `focus-visible:ring-2 ring-brand-500`). Prop `error` seta `aria-invalid` + borda danger + ring danger no foco (mesmo pattern do Input). `data-[placeholder]:text-text-tertiary` pinta o placeholder do `SelectValue`. `[&>span]:truncate` corta texto longo
+- **SelectContent:** `position="popper"` default, `sideOffset=6`, `w-[var(--radix-select-trigger-width)]` pra casar largura do trigger. ScrollUp/Down buttons com chevrons. Viewport `p-1`. `bg-bg-elevated shadow-elev-3 rounded-md` — mesmo visual do DropdownMenu
+- **SelectItem:** indicador check SVG à direita em `text-brand-500`, `data-[highlighted]:bg-bg-hover`, `data-[disabled]:opacity-50`. Padding `pl-2 pr-7` pra reservar espaço do check
+- **SelectLabel:** `text-[11px] uppercase tracking-wide text-text-tertiary` — mesmo pattern do DropdownMenuLabel
+- **Showcase no `/playground`:** 6 subsections em grid 2-col — default (estágio do lead, placeholder), defaultValue (temperatura), grupos+separator (corretores/IA), item disabled (plano enterprise "em breve"), estado de erro (com mensagem "Campo obrigatório"), disabled
+- **Decisão:** ficou só com Select single nesta sessão. Combobox (busca) entra em onda separada e deve ser construído sobre `Command` + `Popover` já existentes em `@blackhaus/ui`
+- Validações: `pnpm typecheck` 4/4 ✓, `pnpm lint` ✓ (1 warning pré-existente), `pnpm format:check` ✓, `pnpm build` ✓ — rotas do shell passaram de **155 kB → 161 kB first-load** (+6 kB pelo Radix Select), `/playground` **177 kB → 184 kB** (+7 kB pela nova section)
+
+## ✅ Tarefa concluída na sessão anterior
 
 **M1 — Bloco "form + feedback": Toast, Textarea, Checkbox, Radio, Switch, Tabs, Popover, EmptyState** ✅
 
@@ -110,7 +124,7 @@
 **M1 — Primitivos restantes e componentes complexos.**
 
 Candidatos pendentes (ordem sugerida):
-1. **Select / Combobox** — single/multi, busca, command-style. Maior gap do DS hoje pra formulários reais
+1. **Combobox** (sobre `Command` + `Popover`) — busca, clear, loading, eventualmente multi-select. 2ª onda do Select
 2. **ProgressBar + ScrollArea + ContextMenu** — trio de primitivos Radix "small wins"
 3. **DataTable** com TanStack Table — sort, filter, pagination, virtualização. Base pra listas densas de lead/empreendimento
 4. **Calendar / DatePicker** — substitui o placeholder `/agenda` por algo funcional
@@ -146,7 +160,7 @@ Nenhum bloqueio. Decisões resolvidas em 2026-04-18.
 
 ```
 M0  Fundações & Planejamento      🟢 ██████████ 100%
-M1  Design System & Shell         🟡 █████████░ 85%
+M1  Design System & Shell         🟡 █████████░ 88%
 M2  Auth, Org, Multi-tenant       ⚪ ░░░░░░░░░░ 0%
 M3  Inbox conversacional (core)   ⚪ ░░░░░░░░░░ 0%
 M4  IA atendente + RAG empreend.  ⚪ ░░░░░░░░░░ 0%

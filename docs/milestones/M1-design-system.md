@@ -31,7 +31,7 @@
 - [x] **Button** — primary, secondary, ghost, danger, icon × sm/md/lg, loading, asChild (Slot)
 - [x] **Input** — h-9, startSlot/endSlot, disabled, error (aria-invalid)
 - [x] **Textarea** — auto-grow via scrollHeight, `maxRows` opcional
-- [ ] **Select / Combobox** — single/multi, busca, command-style
+- [x] **Select** (single) — Radix wrapper com trigger estilizado casando o Input, grupos, label, separator, estado de erro; **Combobox** (busca) pendente — construir sobre `Command` existente
 - [x] **Checkbox**, **Radio**, **Switch** (Radix wrappers)
 - [x] **Badge** — 6 variantes (neutral/brand/success/warning/danger/info) × sm/md + dot
 - [x] **Avatar** — sizes sm/md/lg/xl, fallback com iniciais (palette determinística) + `AvatarGroup` com overflow

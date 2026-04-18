@@ -43,6 +43,14 @@ import {
   PopoverTrigger,
   RadioGroup,
   RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
   Separator,
   Skeleton,
   SkeletonAvatar,
@@ -601,6 +609,114 @@ export function ComponentsShowcase() {
                 </Button>
               }
             />
+          </div>
+        </Section>
+
+        {/* Select */}
+        <Section title="Select">
+          <div className="grid gap-6 md:grid-cols-2">
+            <SubSection title="Default (estágio do lead)">
+              <div className="w-full max-w-xs">
+                <Select>
+                  <SelectTrigger aria-label="Estágio">
+                    <SelectValue placeholder="Selecione um estágio" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="novo">Novo</SelectItem>
+                    <SelectItem value="qualificado">Qualificado</SelectItem>
+                    <SelectItem value="visita-agendada">Visita agendada</SelectItem>
+                    <SelectItem value="proposta">Em proposta</SelectItem>
+                    <SelectItem value="fechado">Fechado</SelectItem>
+                    <SelectItem value="perdido">Perdido</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </SubSection>
+
+            <SubSection title="Com valor default">
+              <div className="w-full max-w-xs">
+                <Select defaultValue="quente">
+                  <SelectTrigger aria-label="Temperatura">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="frio">Frio</SelectItem>
+                    <SelectItem value="morno">Morno</SelectItem>
+                    <SelectItem value="quente">Quente</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </SubSection>
+
+            <SubSection title="Com grupos e separator">
+              <div className="w-full max-w-xs">
+                <Select>
+                  <SelectTrigger aria-label="Corretor responsável">
+                    <SelectValue placeholder="Atribuir a alguém" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectLabel>Corretores</SelectLabel>
+                      <SelectItem value="ana">Ana Lima</SelectItem>
+                      <SelectItem value="bruno">Bruno Sato</SelectItem>
+                      <SelectItem value="carla">Carla Duarte</SelectItem>
+                    </SelectGroup>
+                    <SelectSeparator />
+                    <SelectGroup>
+                      <SelectLabel>IA</SelectLabel>
+                      <SelectItem value="ai">Atendimento automático</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
+            </SubSection>
+
+            <SubSection title="Com item disabled">
+              <div className="w-full max-w-xs">
+                <Select>
+                  <SelectTrigger aria-label="Plano">
+                    <SelectValue placeholder="Escolha um plano" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="free">Free</SelectItem>
+                    <SelectItem value="pro">Pro</SelectItem>
+                    <SelectItem value="enterprise" disabled>
+                      Enterprise (em breve)
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </SubSection>
+
+            <SubSection title="Estado de erro">
+              <div className="flex w-full max-w-xs flex-col gap-1">
+                <Select>
+                  <SelectTrigger aria-label="Empreendimento" error>
+                    <SelectValue placeholder="Selecione o empreendimento" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="eden">Edén Residences</SelectItem>
+                    <SelectItem value="vista">Vista Alta Towers</SelectItem>
+                    <SelectItem value="parque">Parque das Flores</SelectItem>
+                  </SelectContent>
+                </Select>
+                <span className="text-xs text-danger">Campo obrigatório</span>
+              </div>
+            </SubSection>
+
+            <SubSection title="Disabled">
+              <div className="w-full max-w-xs">
+                <Select disabled defaultValue="novo">
+                  <SelectTrigger aria-label="Estágio (bloqueado)">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="novo">Novo</SelectItem>
+                    <SelectItem value="qualificado">Qualificado</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </SubSection>
           </div>
         </Section>
 

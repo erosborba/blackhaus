@@ -107,6 +107,19 @@ export {
   type DialogContentProps,
 } from './components/primitive/dialog';
 export {
+  Select,
+  SelectGroup,
+  SelectValue,
+  SelectPortal,
+  SelectIcon,
+  SelectTrigger,
+  SelectContent,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+  type SelectTriggerProps,
+} from './components/primitive/select';
+export {
   Command,
   CommandInput,
   CommandList,
