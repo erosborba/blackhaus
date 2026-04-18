@@ -1,0 +1,19 @@
+node_modules
+.next
+.turbo
+dist
+build
+out
+coverage
+pnpm-lock.yaml
+*.min.js
+*.min.css
+
+# Referência externa / material de handoff
+Blackhaus-handoff/
+
+# Arquivos gerados (não editar manualmente)
+packages/db/src/types.ts
+
+# Docs em Markdown preservam formatação manual
+**/*.md

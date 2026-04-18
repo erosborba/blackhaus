@@ -1,0 +1,156 @@
+/* Blackhaus — Agenda */
+.ag { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; z-index: 1; }
+
+.ag__hd {
+  padding: 22px 28px 16px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+}
+.ag__title { font-size: 30px; line-height: 1; color: var(--text-0); letter-spacing: -0.02em; }
+.ag__sub { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+.ag__hd-r { display: flex; align-items: center; gap: 8px; }
+
+.ag__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  overflow: hidden;
+  min-height: 0;
+}
+.ag__gutter {
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.ag__gutter-sp { height: 44px; border-bottom: 1px solid var(--line); }
+.ag__gutter-h {
+  height: 44px;
+  padding-right: 8px;
+  font-size: 10px; color: var(--text-4);
+  text-align: right;
+  padding-top: 2px;
+}
+
+.ag__col {
+  border-right: 1px solid var(--line);
+  position: relative;
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.ag__col:last-child { border-right: 0; }
+.ag__col--today { background: linear-gradient(180deg, rgba(217,149,88,0.03), transparent 40%); }
+
+.ag__col-hd {
+  height: 44px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.ag__col-d { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+.ag__col-n { font-size: 17px; font-weight: 400; color: var(--text-0); letter-spacing: -0.01em; }
+.ag__col-n.is-today {
+  background: var(--copper-500);
+  color: #1a0e05;
+  width: 28px; height: 28px;
+  border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600;
+}
+
+.ag__col-body {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+}
+.ag__slot {
+  height: 44px;
+  border-bottom: 1px solid rgba(255,235,205,0.035);
+}
+
+/* Now marker */
+.ag__now {
+  position: absolute; left: 0; right: 0;
+  display: flex; align-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.ag__now-dot {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: var(--copper-300);
+  box-shadow: 0 0 8px rgba(217,149,88,0.5);
+  margin-left: -4px;
+}
+.ag__now-line {
+  flex: 1; height: 1.5px;
+  background: linear-gradient(90deg, var(--copper-400), transparent);
+}
+
+/* Event block */
+.ag__ev {
+  position: absolute;
+  left: 4px; right: 4px;
+  padding: 6px 8px 4px;
+  border-radius: 7px;
+  font-size: 11px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+  background: rgba(217,149,88,0.12);
+  border: 1px solid rgba(217,149,88,0.28);
+  border-left: 2.5px solid var(--copper-400);
+  color: var(--text-0);
+}
+.ag__ev:hover { transform: scale(1.01); z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+.ag__ev--call {
+  background: rgba(138,169,199,0.10);
+  border-color: rgba(138,169,199,0.28);
+  border-left-color: #8aa9c7;
+}
+.ag__ev--followup {
+  background: rgba(245,185,122,0.08);
+  border-color: rgba(245,185,122,0.22);
+  border-left-color: var(--ai-0);
+}
+.ag__ev--done {
+  opacity: 0.55;
+  background: rgba(255,235,205,0.04);
+  border-color: var(--line);
+  border-left-color: var(--text-3);
+}
+.ag__ev--noshow {
+  background: rgba(212,96,61,0.08);
+  border-color: rgba(212,96,61,0.25);
+  border-left-color: var(--danger);
+}
+.ag__ev--pending {
+  background: rgba(255,235,205,0.03);
+  border-style: dashed;
+  border-left-style: solid;
+  border-left-color: var(--warn);
+}
+
+.ag__ev-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2px;
+}
+.ag__ev-time { font-size: 10px; color: var(--text-2); font-weight: 500; }
+.ag__ev-status {
+  font-size: 9px; padding: 1px 5px;
+  border-radius: 999px;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+.ag__ev-status--ok { background: rgba(111,178,138,0.15); color: #9fd4b5; }
+.ag__ev-status--warn { background: rgba(217,168,90,0.15); color: #e8cb82; }
+.ag__ev-status--danger { background: rgba(212,96,61,0.15); color: #f09780; }
+.ag__ev-status--neutral { background: rgba(255,235,205,0.05); color: var(--text-2); }
+
+.ag__ev-title {
+  font-size: 11.5px; font-weight: 500; color: var(--text-0);
+  line-height: 1.25;
+  margin-bottom: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ag__ev-lead {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10.5px; color: var(--text-2);
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Blackhaus — CRM imobiliário AI-first</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Libre+Caslon+Text:ital@0;1&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/tokens.css"/>
+  <link rel="stylesheet" href="src/components.css"/>
+  <link rel="stylesheet" href="src/shell.css"/>
+  <link rel="stylesheet" href="src/views/inbox.css"/>
+  <link rel="stylesheet" href="src/views/pipeline.css"/>
+  <link rel="stylesheet" href="src/views/agenda.css"/>
+  <link rel="stylesheet" href="src/views/empreendimentos.css"/>
+  <link rel="stylesheet" href="src/views/dashboard.css"/>
+  <link rel="stylesheet" href="src/views/automations.css"/>
+</head>
+<body data-ai-presence="protagonist">
+  <div id="root"></div>
+
+  <script>/*EDITMODE-BEGIN*/window.__BH_DEFAULTS = {"aiPresence":"protagonist","typePair":"editorial"};/*EDITMODE-END*/</script>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="src/data.jsx"></script>
+  <script type="text/babel" src="src/icons.jsx"></script>
+  <script type="text/babel" src="src/components.jsx"></script>
+  <script type="text/babel" src="src/views/inbox.jsx"></script>
+  <script type="text/babel" src="src/views/pipeline.jsx"></script>
+  <script type="text/babel" src="src/views/agenda.jsx"></script>
+  <script type="text/babel" src="src/views/empreendimentos.jsx"></script>
+  <script type="text/babel" src="src/views/dashboard.jsx"></script>
+  <script type="text/babel" src="src/views/automations.jsx"></script>
+  <script type="text/babel" src="src/app.jsx"></script>
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App/>);
+  </script>
+</body>
+</html>

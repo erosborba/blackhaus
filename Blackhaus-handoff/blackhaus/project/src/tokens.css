@@ -1,0 +1,272 @@
+/* ============================================================
+   Blackhaus — Design Tokens
+   Dark, warm, humanist. Copper/sépia on deep black.
+   ============================================================ */
+
+:root {
+  /* Neutrals — warm black, not neutral */
+  --ink-0: #0a0806;      /* deepest — app bg */
+  --ink-1: #0f0c09;      /* panel */
+  --ink-2: #151109;      /* raised panel */
+  --ink-3: #1c1712;      /* hover */
+  --ink-4: #221c15;      /* active */
+  --ink-5: #2a241c;      /* divider hi */
+  --line: rgba(255, 235, 205, 0.06);
+  --line-strong: rgba(255, 235, 205, 0.10);
+  --line-bright: rgba(255, 235, 205, 0.16);
+
+  /* Text — warm whites */
+  --text-0: #fbf5ec;     /* primary */
+  --text-1: #e8dfd0;     /* strong body */
+  --text-2: #a89e8d;     /* secondary */
+  --text-3: #78705f;     /* tertiary */
+  --text-4: #4f4839;     /* muted */
+
+  /* Copper/sépia accent — brand signal */
+  --copper-50:  #fbeadb;
+  --copper-100: #f4d2b0;
+  --copper-200: #e9b280;
+  --copper-300: #d99558;
+  --copper-400: #c97a38;
+  --copper-500: #b5621f;   /* primary accent */
+  --copper-600: #954d15;
+  --copper-700: #723a10;
+  --copper-800: #4f280b;
+  --copper-900: #2e1806;
+
+  --accent: var(--copper-400);
+  --accent-soft: rgba(217, 149, 88, 0.14);
+  --accent-line: rgba(217, 149, 88, 0.28);
+  --accent-glow: rgba(217, 149, 88, 0.32);
+
+  /* AI signature — slightly cooler copper toward amber/gold */
+  --ai-0: #f5b97a;
+  --ai-1: #e9a25e;
+  --ai-glow-a: rgba(245, 185, 122, 0.22);
+  --ai-glow-b: rgba(180, 120, 60, 0.10);
+
+  /* Status */
+  --hot:   #ef6a3a;       /* lead quente */
+  --warm:  #d99558;
+  --cold:  #5b7a8c;
+  --ok:    #6fb28a;
+  --warn:  #d9a85a;
+  --danger:#d4603d;
+  --info:  #8aa9c7;
+
+  /* Geometry */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-2xl: 20px;
+
+  /* Shadow — used sparingly */
+  --shadow-sm: 0 1px 0 rgba(255,235,205,0.03) inset, 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 1px 0 rgba(255,235,205,0.04) inset, 0 4px 16px rgba(0,0,0,0.45);
+  --shadow-lg: 0 1px 0 rgba(255,235,205,0.05) inset, 0 12px 40px rgba(0,0,0,0.55);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 420ms;
+
+  /* Type — default pair ("editorial": Inter + Instrument Serif) */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans-tracking: -0.005em;
+  --display-tracking: -0.01em;
+  --sans-weight-body: 400;
+  --sans-weight-medium: 500;
+  --sans-weight-strong: 600;
+}
+
+/* ============ Type pairings ============ */
+/* Each pairing swaps sans + display (+ sometimes mono) and tunes tracking. */
+
+[data-type-pair="editorial"] {
+  /* Current — Inter + Instrument Serif */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans-tracking: -0.005em;
+  --display-tracking: -0.01em;
+}
+
+[data-type-pair="technical"] {
+  /* Geist + Geist Mono — modern, neutral, engineering feel */
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --sans-tracking: -0.012em;
+  --display-tracking: -0.028em;
+  --sans-weight-body: 400;
+  --sans-weight-medium: 500;
+  --sans-weight-strong: 600;
+}
+
+[data-type-pair="warm-serif"] {
+  /* Söhne-flavored sans (Manrope fallback) + Fraunces — warm, editorial, distinct */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans-tracking: -0.012em;
+  --display-tracking: -0.022em;
+}
+
+[data-type-pair="swiss"] {
+  /* IBM Plex Sans + IBM Plex Serif — structured, Swiss, precise */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans-tracking: -0.003em;
+  --display-tracking: -0.01em;
+}
+
+[data-type-pair="geometric"] {
+  /* DM Sans + DM Serif Display — geometric, slightly playful */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --sans-tracking: -0.01em;
+  --display-tracking: -0.015em;
+}
+
+[data-type-pair="contrast"] {
+  /* Space Grotesk + Libre Caslon Text — sharp tech grotesk + classical roman */
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Libre Caslon Text", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --sans-tracking: -0.008em;
+  --display-tracking: 0em;
+}
+
+/* Reset & base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: var(--ink-0);
+  color: var(--text-0);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-feature-settings: "ss01", "cv11", "cv04";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: var(--sans-tracking, -0.005em);
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* Selection */
+::selection { background: var(--accent-soft); color: var(--text-0); }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 235, 205, 0.06);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 235, 205, 0.14); background-clip: padding-box; border: 2px solid transparent; }
+
+/* Utilities */
+.mono { font-family: var(--font-mono); font-feature-settings: "ss01"; letter-spacing: 0; }
+.serif { font-family: var(--font-display); letter-spacing: var(--display-tracking, -0.01em); }
+.caps { text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px; color: var(--text-3); font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Base layout chrome */
+.app {
+  height: 100vh;
+  width: 100vw;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  background: var(--ink-0);
+}
+
+/* =============== AI signature =============== */
+.ai-glow {
+  position: relative;
+}
+.ai-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--ai-0) 0%, transparent 35%, transparent 65%, var(--ai-1) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+.ai-glow::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  background: radial-gradient(60% 80% at 30% 10%, var(--ai-glow-a), transparent 70%),
+              radial-gradient(60% 80% at 80% 90%, var(--ai-glow-b), transparent 70%);
+  filter: blur(14px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* AI attenuation when presence = discreet */
+[data-ai-presence="subtle"] .ai-glow::before { opacity: 0.22; }
+[data-ai-presence="subtle"] .ai-glow::after { opacity: 0.15; }
+[data-ai-presence="subtle"] .ai-chip { background: transparent; border-color: var(--line-strong); color: var(--text-2); }
+[data-ai-presence="subtle"] .ai-chip .ai-orb { opacity: 0.5; background: var(--text-2); box-shadow: none; }
+
+/* Ambient grain */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1   0 0 0 0 0.9  0 0 0 0 0.75  0 0 0 0.04 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* Focus ring */
+:where(button, [role="button"], a, input, textarea, [tabindex]):focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Keyframes */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes breathe {
+  0%,100% { box-shadow: 0 0 0 0 var(--ai-glow-a); }
+  50%     { box-shadow: 0 0 0 6px rgba(245,185,122,0); }
+}

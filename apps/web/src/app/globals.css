@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+
+/* =========================================================================
+   CSS custom properties — dark mode (default) + light mode via [data-theme="light"]
+   Light mode é aproximação nesta etapa; refinamento fino fica para M1.
+   ========================================================================= */
+
+:root {
+  /* Backgrounds / surfaces */
+  --bg-base: #0a0a0b;
+  --bg-subtle: #111113;
+  --bg-elevated: #18181b;
+  --bg-overlay: #1f1f23;
+  --bg-hover: #232328;
+  --bg-active: #2a2a30;
+
+  /* Borders */
+  --border-subtle: #1f1f23;
+  --border-default: #2a2a30;
+  --border-strong: #3a3a42;
+
+  /* Text */
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --text-disabled: #52525b;
+
+  /* Brand (placeholder — brand final a definir) */
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+
+  /* Signals */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+
+  /* Lead temperature */
+  --lead-cold: #71717a;
+  --lead-warm: #f59e0b;
+  --lead-hot: #ef4444;
+  --lead-customer: #22c55e;
+
+  /* Agent state */
+  --ai-active: #8b5cf6;
+  --human-active: #06b6d4;
+
+  /* Shadows */
+  --shadow-elev-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-elev-2: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-elev-3: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-elev-4: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='light'] {
+  --bg-base: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-elevated: #f4f4f5;
+  --bg-overlay: #ffffff;
+  --bg-hover: #f4f4f5;
+  --bg-active: #e4e4e7;
+
+  --border-subtle: #f4f4f5;
+  --border-default: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-tertiary: #71717a;
+  --text-disabled: #a1a1aa;
+
+  --shadow-elev-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-elev-2: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-elev-3: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --shadow-elev-4: 0 24px 64px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================================
+   Tailwind v4 @theme — mapeia tokens para classes utilitárias
+   (bg-bg-base, text-text-primary, rounded-lg, shadow-elev-2, etc.)
+   ========================================================================= */
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Colors — consumidos via CSS vars p/ suportar troca dark/light */
+  --color-bg-base: var(--bg-base);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-overlay: var(--bg-overlay);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-active: var(--bg-active);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-disabled: var(--text-disabled);
+
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --color-lead-cold: var(--lead-cold);
+  --color-lead-warm: var(--lead-warm);
+  --color-lead-hot: var(--lead-hot);
+  --color-lead-customer: var(--lead-customer);
+
+  --color-ai-active: var(--ai-active);
+  --color-human-active: var(--human-active);
+
+  /* Spacing — base 4px */
+  --spacing-0: 0;
+  --spacing-0_5: 2px;
+  --spacing-1: 4px;
+  --spacing-1_5: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+
+  /* Radii */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows — via CSS vars p/ responder ao tema */
+  --shadow-elev-1: var(--shadow-elev-1);
+  --shadow-elev-2: var(--shadow-elev-2);
+  --shadow-elev-3: var(--shadow-elev-3);
+  --shadow-elev-4: var(--shadow-elev-4);
+
+  /* Motion */
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-duration-instant: 100ms;
+  --animate-duration-fast: 180ms;
+  --animate-duration-base: 240ms;
+  --animate-duration-slow: 360ms;
+
+  --ease-out-custom: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-custom: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out-custom: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* =========================================================================
+   Base
+   ========================================================================= */
+
+html,
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
