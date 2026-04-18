@@ -7,13 +7,56 @@
 
 ## 📍 Onde estamos
 
-**Milestone ativo:** `M0 — Fundações & Planejamento`
-**Status do milestone:** 🟡 Em andamento (CI + env validation prontos; falta só commit + tag)
-**Última sessão:** 2026-04-18
+**Milestone ativo:** `M1 — Design System & Application Shell`
+**Status do milestone:** 🟡 Em andamento (shell navegável + 6 páginas placeholder prontos; componentes complexos pendentes)
+**Última sessão:** 2026-04-18 (sessão 3)
 
 ## ✅ Última tarefa concluída
 
-**M0 — Tarefas #6 + #7: CI + `.env.example` + validação Zod** ✅
+**M1 — Application Shell + páginas placeholder + atalhos de teclado** ✅
+
+- **Deps novas em `apps/web`:** `lucide-react@^1.8.0` (icon library), `framer-motion@^12.38.0` (microinterações), `@radix-ui/react-dialog@^1.1.6` (para o `Sheet` que compõe MobileNav com `asChild forceMount`). Decisão: ícones ficam no app, não no DS — mantém `@blackhaus/ui` agnóstico
+- **[PageHeader](packages/ui/src/components/shell/page-header.tsx)** em `@blackhaus/ui` (título/descrição/actions). Primeira pasta `components/shell/` no DS. Gotcha: `Omit<HTMLAttributes, 'title'>` para não colidir com `HTMLElement.title`
+- **Shell components em `apps/web/src/components/shell/`** (não no DS, porque dependem de `lucide-react`, `next/link`, `usePathname`, `framer-motion`): `Sidebar`, `SidebarContent`, `Topbar`, `MobileNav`, `Sheet`, `Logo`, `NavLink`, `ThemeToggleIcon`, `CommandPaletteStub`, `ShortcutsDialog`, `PageTransition`, `AppShell`
+- **`ShellContext`** controla `collapsed` (persistido em localStorage via chave `blackhaus.sidebar.collapsed`), `mobileOpen`, `commandPaletteOpen`, `shortcutsOpen`
+- **Sidebar desktop:** `motion.aside` animando `width` entre 240 (expandido) e 56 (colapsado), transition 220ms com easing custom. Items da nav com ícone `lucide` + indicador lateral brand-500 para active. Quando collapsed, cada NavLink vira `Tooltip` com label à direita. Footer: avatar+nome+org, botão Settings, toggle collapse, "powered by Blackhaus" em micro
+- **Topbar:** `h-14`, `bg-bg-base/80 backdrop-blur`, org switcher à esquerda, busca central (readonly Input com startSlot Search + endSlot Kbd ⌘K, clique abre CommandPalette), notificações com badge, theme toggle (Sun/Moon), avatar user com dropdown
+- **MobileNav:** `Sheet` custom baseado em `@radix-ui/react-dialog` direto (precisa `asChild forceMount` no Content para compor com `motion.div`). Entrada: slide from left (`x: -100% → 0`), overlay fade. Trigger: botão hamburger no topbar visível em `md:hidden`
+- **Atalhos de teclado** via hook [useKeyboardNav](apps/web/src/hooks/use-keyboard-nav.ts): `⌘K`/`Ctrl+K` abre palette, `[` toggle sidebar, `?` abre shortcuts dialog, `g` + letra (i/p/a/e/h/g) navega. Ignora contextos de typing (`INPUT`/`TEXTAREA`/`contentEditable`)
+- **CommandPaletteStub:** Dialog com Input autofocus + texto "Busca completa em breve". Atalhos de nav como hint. `cmdk` real fica pra sessão dedicada
+- **ShortcutsDialog:** lista agrupada por seção (Navegação, Geral) usando `Kbd` do DS
+- **PageTransition:** `AnimatePresence mode="wait"` chaveado pelo `pathname`, fade + 3px slide, 180ms
+- **Route group `(app)`** com `layout.tsx` montando `AppShell`. Fora do grupo ficam `/` (redirect para `/inbox`) e `/playground` (QA). Sem auth real — M2
+- **Páginas placeholder:** `/inbox` (3-column: lista conversas | thread | painel lead, tudo mock+Skeleton), `/pipeline` (5 colunas Kanban horizontais com cards), `/agenda` (grid 7×5 com dias numerados + skeletons esparsos), `/empreendimentos` (grid 3-col de Cards interactive), `/hitl` (fila de 5 items com Avatar + reason + botão Revisar), `/gestao` (4 KPI tiles + funil Skeleton)
+- **Rota raiz** (`apps/web/src/app/page.tsx`): `redirect('/inbox')`. Landing de marketing não é escopo de M1
+- Validações: `pnpm typecheck` 4/4 ✓, `pnpm lint` ✓ (1 warning pré-existente), `pnpm format:check` ✓ após `pnpm format`, `pnpm build` ✓ — **todas as rotas do shell em 2.71 kB / 144 kB first-load**, `/playground` 5.16 kB / 151 kB, `/` 123 B / 102 kB
+
+## ✅ Tarefa concluída na sessão anterior
+
+**M1 — Segunda onda de primitivos + Radix-backed (Tooltip/DropdownMenu/Dialog)** ✅
+
+- [Badge](packages/ui/src/components/primitive/badge.tsx): cva com 6 variantes (`neutral`/`brand`/`success`/`warning`/`danger`/`info`) × `sm`/`md`, prop `dot` renderiza bolinha colorida prefixada. Variantes pintam com `bg-{token}/15` + `text-{token}` + `border-{token}/25` (opacity fracions em cima de cores sólidas do `@theme`)
+- [Avatar](packages/ui/src/components/primitive/avatar.tsx): `'use client'` (precisa de `useState` pro fallback de imagem). Sizes `sm`(24)/`md`(32)/`lg`(40)/`xl`(56), fallback com iniciais via `initialsFor()` + palette determinística de 7 matizes via `hashString(name) % palette.length` (usando `bg-brand/info/success/warning/danger/ai-active/human-active`). `AvatarGroup` usa `-space-x-2` + `ring-2 ring-bg-base` nos filhos + badge `+N` quando `max` excedido
+- [Separator](packages/ui/src/components/primitive/separator.tsx): horizontal/vertical, `bg-border-subtle`, opcional `label` central flanqueada por duas linhas `flex-1`
+- [Kbd](packages/ui/src/components/primitive/kbd.tsx): `<kbd>` mono, `min-w-5 h-5`, `bg-bg-elevated` + `shadow-elev-1` + `border-border-default`
+- [Skeleton](packages/ui/src/components/primitive/skeleton.tsx): base `animate-pulse rounded-md bg-bg-hover` + helpers `SkeletonText(lines, lastLineWidth)` e `SkeletonAvatar(size)`
+- [Tooltip](packages/ui/src/components/primitive/tooltip.tsx): wrapper fino do `@radix-ui/react-tooltip`. Reexporta `TooltipProvider`/`Root`/`Trigger`/`Portal` e estiliza `TooltipContent` (`bg-bg-elevated shadow-elev-2 text-xs` + arrow opcional). Helper `TooltipWithProvider` para casos de 1-off. `TooltipProvider delayDuration={300}` é posto no `ComponentsShowcase`
+- [DropdownMenu](packages/ui/src/components/primitive/dropdown-menu.tsx): wrapper do `@radix-ui/react-dropdown-menu`. Exporta todas as partes (Root/Trigger/Content/Item/CheckboxItem/RadioItem/SubTrigger/SubContent/Label/Separator/Shortcut). Item pinta com `data-[highlighted]:bg-bg-hover` + `data-[disabled]:opacity-50`. `DropdownMenuShortcut` é um `<span>` que alinha à direita com `ml-auto` e combina com `Kbd`
+- [Dialog](packages/ui/src/components/primitive/dialog.tsx): wrapper do `@radix-ui/react-dialog`. Overlay com `bg-black/60 backdrop-blur-sm`, painel `bg-bg-elevated shadow-elev-3` centralizado via `-translate-x-1/2 -translate-y-1/2`, `max-h-[85vh]` com scroll interno, close button canto superior direito (prop `showCloseButton`). Composition: `DialogHeader`/`DialogTitle`/`DialogDescription`/`DialogBody`/`DialogFooter`
+- [packages/ui/package.json](packages/ui/package.json): adicionadas deps `@radix-ui/react-tooltip@^1.1.8`, `@radix-ui/react-dropdown-menu@^2.1.6`, `@radix-ui/react-dialog@^1.1.6`. Nenhum Popover/Select/etc. — só entram quando o componente concreto exigir
+- [ComponentsShowcase](apps/web/src/app/playground/components-showcase.tsx) reorganizado com helper `Section` e expandido para 11 seções: Button, Input, Badge, Avatar, Separator, Kbd, Skeleton, Tooltip, DropdownMenu, Dialog, Card, Spinner. Todo o showcase é envelopado em `<TooltipProvider delayDuration={300}>`
+- Validações: `pnpm typecheck` 4/4 ✓, `pnpm lint` ✓ (1 warning pré-existente), `pnpm format:check` ✓, `pnpm build` ✓ (`/playground` static, 48.1 kB / 150 kB first-load — crescimento vs sessão anterior é Radix + showcase)
+
+- [packages/ui/src/utils/cn.ts](packages/ui/src/utils/cn.ts): helper `cn()` = `twMerge(clsx(...))`. Deps adicionadas em `@blackhaus/ui`: `clsx`, `tailwind-merge`, `class-variance-authority`, `@radix-ui/react-slot` (runtime); `react` + `@types/react` (dev)
+- Estrutura `packages/ui/src/components/{primitive,domain}/` criada (domain ainda vazia com `.gitkeep`)
+- [Spinner](packages/ui/src/components/primitive/spinner.tsx): SVG inline, `animate-spin`, sizes sm/md/lg (14/16/18px), `role="status"`, cor via `currentColor`
+- [Button](packages/ui/src/components/primitive/button.tsx): cva com 5 variantes (primary/secondary/ghost/danger/icon) × 3 sizes + compoundVariants para ícone quadrado. Props: `asChild` (via Radix Slot), `loading` (renderiza Spinner, seta `aria-busy`/`aria-disabled`), `leftSlot`/`rightSlot`. Foco: `focus-visible:ring-2 ring-brand-500 ring-offset-bg-base`. Quando `asChild`, passa só `children` pro Slot (Slot exige child único)
+- [Input](packages/ui/src/components/primitive/input.tsx): h-9, `rounded-md`, `bg-bg-subtle`. Modo sem affix: `<input>` direto. Com affix: wrapper div com `data-error`/`data-disabled` + `focus-within:` para pintar a borda inteira. Erro via `aria-invalid` (prop `error` mapeia para isso)
+- [Card](packages/ui/src/components/primitive/card.tsx): composição `Card` + `CardHeader` + `CardTitle` + `CardDescription` + `CardBody` + `CardFooter`. Variantes: default / interactive (hover translate-y-px + shadow-elev-2) / flat. Padding none/sm/md/lg
+- [apps/web/src/app/providers.tsx](apps/web/src/app/providers.tsx): `<ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>` envolvendo `{children}` no layout
+- [ThemeToggle](apps/web/src/app/playground/theme-toggle.tsx): client component com `mounted` guard + `suppressHydrationWarning` para evitar flicker. Label "Tema: dark" / "Tema: light"
+- [ComponentsShowcase](apps/web/src/app/playground/components-showcase.tsx): showcase adicionado ao topo da `/playground` cobrindo Button (todas variantes/sizes/estados + asChild), Input (valor controlado, disabled, error, start/endSlot), Card (3 variantes em grid), Spinner (3 sizes + em cor brand via `text-brand-500`)
+- Validações: `pnpm typecheck` 4/4 ✓, `pnpm lint` ✓, `pnpm format:check` ✓, `pnpm build` ✓ (`/playground` static, 13.9 kB / 116 kB first-load)
 
 - [.github/workflows/ci.yml](.github/workflows/ci.yml): job `ci` em `ubuntu-latest` rodando `format:check` → `lint` → `typecheck` → `build`. Node via `.nvmrc` (20), pnpm 9.15.9 via `pnpm/action-setup@v4`, cache de store via `actions/setup-node@v4` (`cache: pnpm`). Triggers: push em `main/master` + PRs. `concurrency` com `cancel-in-progress` para evitar runs paralelas desnecessárias
 - [.env.example](.env.example) já existia e cobre: Supabase, Anthropic, OpenAI, Inngest, Evolution, Sentry, PostHog, Langfuse, Axiom, app, AI service (R2 opcional comentado)
@@ -23,35 +66,16 @@
 
 ## ⏭️ Próxima tarefa
 
-**M0 — Tarefa #8 (pre-flight M1):** commit + tag `m0-complete`, depois abrir M1.
+**M1 — CommandPalette real com `cmdk` + primitivos complementares.**
 
-Antes do commit, decidir com o usuário:
-1. Fazer o primeiro commit real do repo (atualmente tudo untracked — `git status` mostra todo o tree como `??`)
-2. Estratégia: 1 commit grande "M0 foundations" ou commits atômicos por tarefa? (ADR de referência: commits atômicos convencionais)
-3. Criar tag `m0-complete` após o(s) commit(s)
+Próximos candidatos (ordem sugerida):
+1. **CommandPalette real com `cmdk`** — substituir o stub atual. Ações mock: ir para rota X, criar lead, buscar empreendimento, abrir atalhos. Deve consumir `NAV_ITEMS` existente para evitar duplicação
+2. **Primitivos complementares:** Textarea (auto-grow), Checkbox/Radio/Switch, Tabs (segmented + underline), Toast com `sonner`, Popover, EmptyState, ProgressBar. Pegar caso a caso conforme necessidade
+3. **ScrollArea do Radix** — decidir se vale a pena para a sidebar/content quando listas crescerem (atualmente usando `overflow-y-auto` nativo)
+4. **Componentes complexos (depois):** DataTable (TanStack), Calendar/DatePicker (substituir placeholder de agenda)
+5. **Smoke visual pendente:** subir `pnpm dev` e validar o shell em dark+light, mobile drawer, atalhos de teclado, transições entre rotas. Typecheck+lint+format+build fecharam mas checagem em browser não foi feita nesta sessão
 
-**M1 — Design System & Shell** começa logo em seguida. Primeiro item provável: Button + Input + Card usando shadcn/ui como ponto de partida, customizando pesadamente.
-
-- [packages/ui/src/tokens/](packages/ui/src/tokens/) com 6 arquivos TS (`colors.ts`, `typography.ts`, `spacing.ts`, `radii.ts`, `shadows.ts`, `motion.ts`) + barrel `index.ts`. Exports tipados com `as const` para literal types. `@blackhaus/ui` reexporta em `src/index.ts`
-- [apps/web/src/app/globals.css](apps/web/src/app/globals.css) expandido: CSS custom properties para dark mode (default em `:root`) + light mode via `[data-theme="light"]` (classe manual, decisão tomada na sessão — dá controle explícito para futuro toggle). Bloco `@theme` do Tailwind v4 mapeia todas as cores/spacing/radii/shadows/fonts para utilities (`bg-bg-base`, `text-text-primary`, `shadow-elev-2`, `font-display`, etc.). Respeita `prefers-reduced-motion`
-- Fontes via [next/font/google](apps/web/src/app/layout.tsx): Inter (`--font-inter`), Inter Tight (`--font-inter-tight`), JetBrains Mono (`--font-jetbrains-mono`). Aplicadas no `<html>` e consumidas em `@theme` via `--font-sans/display/mono`
-- Página [/playground](apps/web/src/app/playground/page.tsx) renderiza todos os tokens: 7 grupos de cor (com labels + hex), escala tipográfica completa, spacing bars, radii shapes, shadows cards, motion tokens + botão com transition
-- [apps/web/src/app/page.tsx](apps/web/src/app/page.tsx) ajustado para usar tokens (`text-text-primary`, `text-text-tertiary`) + link para `/playground`
-- `@blackhaus/ui` adicionado como dependência de `@blackhaus/web` (workspace:*)
-- Validado: `pnpm typecheck` 4/4 ✓; `pnpm dev` → `/` e `/playground` retornam 200 sem erros
-
-## ⏭️ Próxima tarefa
-
-**M0 — Tarefa #6:** CI básico + `.env.example` (combina tarefas 6 e 7 do milestone).
-
-Passos:
-1. `.github/workflows/ci.yml` com lint + typecheck + build (pnpm cache)
-2. `.env.example` com todas as variáveis documentadas (Supabase, Anthropic, OpenAI, Inngest, Sentry, PostHog, Langfuse, Evolution API)
-3. Validação Zod em `packages/shared/src/env.ts`
-
-Depois disso: tarefa #8 (pre-flight M1: atualizar STATE, commit + tag `m0-complete`).
-
-Ver checklist em [docs/milestones/M0-foundations.md](docs/milestones/M0-foundations.md) seções 6–8.
+Ver checklist em [docs/milestones/M1-design-system.md](docs/milestones/M1-design-system.md).
 
 ## 🚧 Bloqueios atuais
 
@@ -79,8 +103,8 @@ Nenhum bloqueio. Decisões resolvidas em 2026-04-18.
 ## 📊 Progresso geral
 
 ```
-M0  Fundações & Planejamento      🟡 ██████████ 99%
-M1  Design System & Shell         ⚪ ░░░░░░░░░░ 0%
+M0  Fundações & Planejamento      🟢 ██████████ 100%
+M1  Design System & Shell         🟡 ██████░░░░ 60%
 M2  Auth, Org, Multi-tenant       ⚪ ░░░░░░░░░░ 0%
 M3  Inbox conversacional (core)   ⚪ ░░░░░░░░░░ 0%
 M4  IA atendente + RAG empreend.  ⚪ ░░░░░░░░░░ 0%
@@ -111,6 +135,16 @@ M8  Painel do gestor + Analytics  ⚪ ░░░░░░░░░░ 0%
 - **CI usa Node via `.nvmrc`** (20) e pnpm via `pnpm/action-setup@v4` fixado em 9.15.9 — casa com `packageManager` do root `package.json`. Mudança de versão exige atualizar os dois locais
 - **Prettier não formata markdown** por decisão (docs preservam formatação manual) e não formata `packages/db/src/types.ts` (autogerado pelo Supabase CLI). Se quisermos normalizar docs no futuro, aceitar que `supabase gen types --linked` vai reintroduzir o mismatch no types.ts em cada regeneração
 - **Zod 4.x** foi instalado (latest). API usada (`safeParse`, `ZodIssue`, `z.infer`) é estável vs 3.x; se algum consumidor futuro depender de `zod@3`, revalidar
+- **Padrão cva + Slot** firmado em M1: variantes via `class-variance-authority`, `asChild` via `@radix-ui/react-slot`. Gotcha: Slot exige **1 child único** — no Button, quando `asChild=true`, passar só `children` (sem Spinner/slots) pra não disparar `React.Children.only` no prerender
+- **Toggle de tema** usa padrão `mounted` + `suppressHydrationWarning` para evitar flicker SSR → client (next-themes renderiza o atributo só depois do hydrate)
+- **Radix wrappers = thin wrappers.** Tooltip/DropdownMenu/Dialog apenas estilizam e reexportam a API do Radix. Trigger é sempre `asChild` pra compor com o elemento do consumidor. Não esconder a API — se o consumidor precisar passar `side`, `align`, `onOpenChange`, etc., funciona direto
+- **Avatar precisa de `'use client'`** porque o fallback de imagem usa `useState` pra tratar `onError`. Os outros primitivos novos (Badge, Separator, Kbd, Skeleton) são puros server-compatible
+- **Cores de variant com opacity fraction** (`bg-success/15`, `text-success`, `border-success/25`) são o padrão pra "tinted badge": fundo translúcido, texto/borda sólidos. Funciona em dark e light porque os tokens resolvem via CSS var e a opacity é aplicada sobre a cor final
+- **Tokens signal não têm família `*-500`** — são cores diretas (`--success`, `--warning`, `--danger`, `--info`). Usar `bg-success`/`text-success` (sem sufixo). Brand sim tem escala (400/500/600)
+- **Shell fica no app, não no DS.** `@blackhaus/ui` hospeda `PageHeader` (agnóstico) mas Sidebar/Topbar/MobileNav vivem em `apps/web/src/components/shell/` porque dependem de `next/link`, `usePathname`, `lucide-react`, `framer-motion`. Se no futuro um segundo app (mobile, admin) precisar do shell, aí promove para package
+- **Sheet próprio** baseado em `@radix-ui/react-dialog` direto (não no wrapper exportado pelo DS) porque precisa de `Content asChild forceMount` para compor com `motion.div`. Por isso `apps/web` tem `@radix-ui/react-dialog` como dep direta apesar do `@blackhaus/ui` também usar. Versão casada (`^1.1.6`)
+- **Atalhos de teclado** consomem `window.addEventListener('keydown', ...)` global no `AppShell` via hook. Filtram elementos de typing (INPUT/TEXTAREA/contentEditable) e ignoram com modifiers exceto para `⌘K`. Dupla-tecla `g <letra>` usa janela de 1s via `useRef`
+- **localStorage para sidebar collapsed:** key `blackhaus.sidebar.collapsed` (`'0'` / `'1'`). Leitura em `useEffect` (não no initialState) para evitar hydration mismatch
 
 ## 🔗 Atalhos úteis
 

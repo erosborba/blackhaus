@@ -1,6 +1,6 @@
 # M1 — Design System & Application Shell
 
-**Status:** ⚪ Não iniciado
+**Status:** 🟡 Em andamento
 **Pré-requisito:** M0 completo
 **Objetivo:** Construir o design system base + a "casca" do app (sidebar, topbar, navegação, layout autenticado, command palette).
 
@@ -22,29 +22,29 @@
 ## Tarefas
 
 ### 1. Setup do design system
-- [ ] Storybook 8 em `packages/ui/`
-- [ ] Resolver tipografia (Inter Variable + Inter Tight + JetBrains Mono via `next/font`)
-- [ ] Tema dark/light com next-themes
-- [ ] Estrutura `packages/ui/src/components/{primitive,domain}/`
+- [ ] Storybook 8 em `packages/ui/` _(adiado — `/playground` cobre por ora)_
+- [x] Resolver tipografia (Inter + Inter Tight + JetBrains Mono via `next/font`) _(feito em M0 #5)_
+- [x] Tema dark/light com next-themes
+- [x] Estrutura `packages/ui/src/components/{primitive,domain}/` + `utils/cn.ts` (clsx + tailwind-merge + cva + @radix-ui/react-slot)
 
 ### 2. Componentes primitivos
-- [ ] **Button** — primary, secondary, ghost, danger, icon, com loading state
-- [ ] **Input** — text, search, prefix/suffix, error state
+- [x] **Button** — primary, secondary, ghost, danger, icon × sm/md/lg, loading, asChild (Slot)
+- [x] **Input** — h-9, startSlot/endSlot, disabled, error (aria-invalid)
 - [ ] **Textarea** — auto-grow
 - [ ] **Select / Combobox** — single/multi, busca, command-style
 - [ ] **Checkbox**, **Radio**, **Switch**
-- [ ] **Badge** — status, tag, count
-- [ ] **Avatar** — fallback iniciais, group
-- [ ] **Card** — default, interactive, dense
-- [ ] **Dialog**, **Sheet**, **Drawer**
-- [ ] **Popover**, **Tooltip**, **DropdownMenu**, **ContextMenu**
+- [x] **Badge** — 6 variantes (neutral/brand/success/warning/danger/info) × sm/md + dot
+- [x] **Avatar** — sizes sm/md/lg/xl, fallback com iniciais (palette determinística) + `AvatarGroup` com overflow
+- [x] **Card** — default, interactive, flat + composition (Header/Title/Description/Body/Footer)
+- [x] **Dialog** — Radix wrapper com Overlay blur + Header/Body/Footer + close button; **Sheet**, **Drawer** pendentes
+- [x] **Tooltip** — Radix wrapper, delay 300ms, arrow opcional; **DropdownMenu** — Radix wrapper (item, separator, shortcut, sub, checkbox); **Popover**, **ContextMenu** pendentes
 - [ ] **Tabs** — segmented + underline
 - [ ] **Toast** com sonner
-- [ ] **Skeleton** — text, avatar, card, list-item
+- [x] **Skeleton** — base + `SkeletonText` (linhas) + `SkeletonAvatar`; card/list-item compõem a partir da base
 - [ ] **EmptyState** — ilustração + título + texto + CTA
-- [ ] **Kbd**
-- [ ] **Separator**, **ScrollArea** com scrollbar discreta
-- [ ] **Spinner**, **ProgressBar**
+- [x] **Kbd**
+- [x] **Separator** — horizontal/vertical + opcional label; **ScrollArea** pendente
+- [x] **Spinner** (SVG, sizes sm/md/lg, currentColor); **ProgressBar** pendente
 
 ### 3. Componentes complexos
 - [ ] **CommandPalette** (cmdk) com ações mock
@@ -52,43 +52,32 @@
 - [ ] **Calendar / DatePicker** — agenda usará depois
 
 ### 4. Application Shell
-- [ ] **AppLayout** (sidebar + topbar + main)
-- [ ] **Sidebar** colapsável com:
-  - logo
-  - navegação principal (Inbox, Pipeline, Agenda, Empreendimentos, HITL, Gestão)
-  - botão de criar (lead, nota)
-  - footer com user
-- [ ] **Topbar** com:
-  - breadcrumbs / título da página
-  - busca rápida
-  - notificações
-  - command palette trigger (⌘K)
-  - troca de organização
-- [ ] **PageHeader** padrão (title, description, actions)
-- [ ] **MobileNav** (gaveta para mobile)
+- [x] **AppLayout** (sidebar + topbar + main) — route group `(app)` + `AppShell` client composite
+- [x] **Sidebar** colapsável com logo, navegação principal, botão "+ Novo", footer com user
+- [x] **Topbar** com org switcher, busca rápida (⌘K stub), notificações, theme toggle, menu user
+- [x] **PageHeader** padrão (title, description, actions) — em `@blackhaus/ui`
+- [x] **MobileNav** (Sheet via Radix Dialog + Framer Motion, slide lateral)
 
 ### 5. Páginas placeholder com layout
-- [ ] `/inbox` — placeholder com layout 3-column (lista | thread | painel)
-- [ ] `/pipeline` — placeholder Kanban
-- [ ] `/agenda` — placeholder calendário
-- [ ] `/empreendimentos` — placeholder grid
-- [ ] `/hitl` — placeholder fila
-- [ ] `/gestao` — placeholder dashboard
+- [x] `/inbox` — layout 3-column (lista | thread | painel) com Skeletons
+- [x] `/pipeline` — placeholder Kanban (5 colunas, cards mock)
+- [x] `/agenda` — placeholder calendário (7×5 grid)
+- [x] `/empreendimentos` — grid 3-col de Cards interactive
+- [x] `/hitl` — fila vertical com avatar + reason + ação
+- [x] `/gestao` — 4 KPI tiles + card de funil com Skeleton
 
 ### 6. Microinterações
-- [ ] Transições de página com Framer Motion (fade + slide sutil)
-- [ ] Hover states com timing consistente
-- [ ] Skeleton → conteúdo com fade
-- [ ] Sidebar collapse animation
-- [ ] Toast in/out
+- [x] Transições de página com Framer Motion (fade + slide sutil, 3px)
+- [x] Sidebar collapse animation (width + labels via Framer Motion)
+- [x] MobileNav slide + overlay fade (AnimatePresence)
+- [ ] Skeleton → conteúdo com fade _(quando dados reais entrarem)_
+- [ ] Toast in/out _(depende de Toast primitivo, ainda não feito)_
 
 ### 7. Atalhos de teclado
-- [ ] `⌘K` — command palette
-- [ ] `g i` — go to inbox
-- [ ] `g p` — go to pipeline
-- [ ] `g a` — go to agenda
-- [ ] `g e` — go to empreendimentos
-- [ ] `?` — atalhos visíveis
+- [x] `⌘K` / `Ctrl+K` — abre CommandPalette stub
+- [x] `g i` / `g p` / `g a` / `g e` / `g h` / `g g` — navegação
+- [x] `?` — dialog de atalhos
+- [x] `[` — toggle sidebar collapse
 
 ### 8. QA visual
 - [ ] Revisão de cada componente em dark e light

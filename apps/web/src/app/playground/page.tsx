@@ -1,4 +1,6 @@
 import { colors, duration, easing, fontScale, radii, shadows, spacing } from '@blackhaus/ui';
+import { ComponentsShowcase } from './components-showcase';
+import { ThemeToggle } from './theme-toggle';
 
 export const metadata = {
   title: 'Playground — Blackhaus',
@@ -87,18 +89,25 @@ export default function Playground() {
 
   return (
     <main className="mx-auto flex max-w-[1200px] flex-col gap-12 px-8 py-16">
-      <header className="flex flex-col gap-2">
-        <span className="font-mono text-xs uppercase tracking-[0.1em] text-text-tertiary">
-          Blackhaus · Design tokens
-        </span>
-        <h1 className="font-display text-5xl font-semibold tracking-[-0.04em] leading-[1.1]">
-          Playground
-        </h1>
-        <p className="text-sm text-text-secondary">
-          Sanity check visual dos tokens canônicos. Dark mode é o default; light mode é derivado
-          (refinamento em M1).
-        </p>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-text-tertiary">
+            Blackhaus · Design tokens
+          </span>
+          <h1 className="font-display text-5xl font-semibold tracking-[-0.04em] leading-[1.1]">
+            Playground
+          </h1>
+          <p className="text-sm text-text-secondary">
+            Sanity check visual dos tokens canônicos e primeiros componentes. Dark mode é o default;
+            alterne com o toggle ao lado.
+          </p>
+        </div>
+        <ThemeToggle />
       </header>
+
+      <Section title="Componentes">
+        <ComponentsShowcase />
+      </Section>
 
       {/* Colors */}
       <Section title="Cores">
