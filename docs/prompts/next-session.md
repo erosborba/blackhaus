@@ -1,173 +1,125 @@
-# Prompt para próxima sessão (janela de contexto nova)
-
-> Copie tudo abaixo da linha `═══` e cole na nova sessão do Claude Code (ou outro agente).
-
-═══════════════════════════════════════════════════════════════════════════════
+# Próxima sessão — Blackhaus
 
 Você está retomando o desenvolvimento do **Blackhaus** — um CRM imobiliário AI-first para imóveis novos e lançamentos.
 
 ## Contexto rápido
 
-O projeto está em [c:/Users/Eros/Documents/blackhaus](c:/Users/Eros/Documents/blackhaus/). **M0 está fechado** (tag `m0-complete`, `main` no origin).
+O projeto está em [c:/Users/Eros/Documents/blackhaus](c:/Users/Eros/Documents/blackhaus/). **M0 está fechado**. **M1 — Design System & Application Shell** está 🟡 **~85%** pronto, commitado em `main` (commit `697ca92`, ainda **não pushado**).
 
-**M1 — Design System & Application Shell** está 🟡 **~30%** pronto:
+### O que já existe
 
-- **Infra do DS:** `packages/ui/src/utils/cn.ts`, estrutura `components/{primitive,domain}/`, padrão cva + Slot + `forwardRef` firmado
-- **Primitivos sem Radix:** `Spinner`, `Button` (5 variantes × 3 sizes, `asChild`, loading), `Input` (startSlot/endSlot, error), `Card` (composition + 3 variantes), `Badge` (6 variantes × sm/md + `dot`), `Avatar` + `AvatarGroup` (sizes sm/md/lg/xl, fallback com iniciais + palette determinística), `Separator` (h/v + label), `Kbd`, `Skeleton` + `SkeletonText` + `SkeletonAvatar`
-- **Primitivos Radix-backed (thin wrappers):** `Tooltip` (delay 300ms, arrow opcional), `DropdownMenu` (item, separator, shortcut, sub, checkbox, radio), `Dialog` (overlay com blur + Header/Body/Footer + close button)
-- **Tema dark/light** com `next-themes` (`data-theme`, default dark) + `ThemeToggle` no `/playground`
-- `/playground` tem seção **Componentes** com 11 subsections agrupadas logicamente, envelopada em `<TooltipProvider delayDuration={300}>`
-- Validações todas verdes: `pnpm typecheck` 4/4, `pnpm lint`, `pnpm format:check`, `pnpm build` (/playground 48.1 kB / 150 kB first-load)
+- **Primitivos do DS** (em `packages/ui/src/components/primitive/`): `Button`, `Input`, `Textarea` (auto-grow opcional), `Card`, `Spinner`, `Badge`, `Avatar` + `AvatarGroup`, `Separator`, `Kbd`, `Skeleton` + `SkeletonText` + `SkeletonAvatar`, `Tooltip`, `DropdownMenu`, `Dialog`, `Command` (cmdk), `Checkbox`, `RadioGroup` + `RadioGroupItem`, `Switch`, `Tabs` (variants `underline` e `segmented`), `Popover`. Padrão firmado: cva + Slot + `forwardRef` + `cn()`. Radix/cmdk-backed são thin wrappers
+- **Shell do DS** (em `packages/ui/src/components/shell/`): `PageHeader`, `EmptyState` (icon + title + description + action/secondaryAction)
+- **Toast (sonner)** em `apps/web/src/components/shell/toaster.tsx` — wrapper theme-aware com tokens do DS via `toastOptions.classNames`. Montado no `AppShell` e também no `ComponentsShowcase` (playground está fora do `ShellProvider`). Decisão: sonner fica em `apps/web`, não no `@blackhaus/ui` (menos superfície no DS até ter 2º consumer)
+- **Tema dark/light** com `next-themes` (atributo `data-theme`, default dark)
+- **Application Shell** (em `apps/web/src/components/shell/`): `AppShell`, `Sidebar` (colapsável), `Topbar`, `MobileNav`, `PageTransition`, `Logo`, `NavLink`, `ThemeToggleIcon`, `CommandPalette` (real, cmdk), `ShortcutsDialog`, `ShellContext`, `Toaster`
+- **CommandPalette funcional** (`apps/web/src/components/shell/command-palette.tsx`): 4 grupos — Navegação, Criar (agora dispara `toast.success(\`${label} criado\`, { description: ... })` — não mais `console.log`), Ajustes, Buscar. Dois exports: `CommandPalette` (usa `useShell()`) e `CommandPaletteControlled` (props, usado no `/playground`)
+- **Rotas:** route group `(app)` com 6 páginas placeholder; `/` redireciona pra `/inbox`; `/playground` fora do grupo
+- **Atalhos globais** via hook [useKeyboardNav](apps/web/src/hooks/use-keyboard-nav.ts): `⌘K`/`Ctrl+K`, `g i/p/a/e/h/g`, `?`, `[`. **Fonte única** — a palette só exibe, não registra
+- Validações (após commit `697ca92`): `pnpm typecheck` 4/4 ✓, `pnpm lint` ✓ (1 warning pré-existente), `pnpm format:check` ✓, `pnpm build` ✓. Rotas do shell em **155 kB** first-load (+6 kB vs sessão 4), `/playground` em **177 kB**
+- **Smoke visual em browser ainda não foi feito**. HTTP smoke passa, mas interação real (palette filtrando, collapse, mobile drawer, atalhos, dark/light toggle, **toasts no canto**, Tabs, Popover, Switch/Checkbox/Radio) ainda precisa ser validada num browser
+
+### O que NÃO existe ainda
+
+- **Select / Combobox** (single/multi, busca, command-style) — maior gap do DS hoje pra formulários reais
+- **ProgressBar**, **ScrollArea**, **ContextMenu** — trio de primitivos Radix "small wins"
+- **DataTable** (TanStack Table) — sort, filter, pagination, virtualização
+- **Calendar / DatePicker** — placeholder da `/agenda` ainda é grid mock
+- Auth, multi-tenant, dados reais (tudo M2+)
 
 ## Antes de fazer qualquer coisa
 
 Leia, **nesta ordem**:
 
-1. [STATE.md](STATE.md) — status atual, decisões fechadas, última tarefa concluída
+1. [STATE.md](STATE.md) — status atual, decisões fechadas, última tarefa concluída (sessão 5 é a do bloco form+feedback)
 2. [CLAUDE.md](CLAUDE.md) — instruções de como trabalhar neste projeto
-3. [docs/milestones/M1-design-system.md](docs/milestones/M1-design-system.md) — milestone ativo, checklist (já com itens marcados)
+3. [docs/milestones/M1-design-system.md](docs/milestones/M1-design-system.md) — milestone ativo, checklist atualizado (85%)
 4. [docs/design/design-system.md](docs/design/design-system.md) — princípios visuais, patterns de UX
-5. [packages/ui/src/components/primitive/](packages/ui/src/components/primitive/) — padrão estabelecido (cva + Slot + `forwardRef` + `cn()`). Veja em particular `button.tsx` e `dialog.tsx` como referência de wrapper Radix
-6. [apps/web/src/app/playground/components-showcase.tsx](apps/web/src/app/playground/components-showcase.tsx) — vitrine atual (11 seções)
-7. [apps/web/src/app/globals.css](apps/web/src/app/globals.css) — tokens CSS (não inventar valores)
-8. [apps/web/src/app/providers.tsx](apps/web/src/app/providers.tsx) — `ThemeProvider` já envolvendo children
+5. [packages/ui/src/components/primitive/](packages/ui/src/components/primitive/) — padrão cva + Slot. Referências: `button.tsx`, `dialog.tsx`, `dropdown-menu.tsx`, `command.tsx`, `tabs.tsx` (exemplo de **variant via Context interno** quando cva não encaixa)
+6. [apps/web/src/components/shell/toaster.tsx](apps/web/src/components/shell/toaster.tsx) — **exemplo de componente theme-aware** lendo `resolvedTheme` de `next-themes` e aplicando tokens via classNames granulares
 
-Não pule. Siga o padrão cva + Slot que já está em uso — não re-discuta a arquitetura dos primitivos.
+Não pule. Siga o padrão cva + Slot (ou Context interno quando Tabs-style).
 
 ## Sua tarefa nesta sessão
 
-**M1 — Application Shell (seção 4 do M1).**
+**Decidir com o usuário qual a próxima frente de M1.** O milestone está em 85%. Propostas de priorização abaixo, mas **esperar confirmação antes de codar**.
 
-Esta é a sessão onde o produto começa a "parecer um produto". O objetivo é entregar a casca navegável — sidebar, topbar, layout autenticado — com páginas placeholder mock e microinterações de base. Sem dados reais (Supabase só em M2).
+### Opções em ordem de valor sugerido
 
-### Decisões obrigatórias antes de começar
+1. **Select / Combobox** ⭐ **recomendado**
+   - Por quê agora: é o maior gap do DS pra formulários reais (lead, empreendimento, filtros). Sem isso, qualquer form feito em M2+ vai ter que improvisar com `<select>` nativo
+   - Escopo: Select single (Radix Select wrapper) + Combobox com busca construído sobre o `Command` já existente em `@blackhaus/ui` (cmdk) — ou sobre Popover + Command combinados. Multi-select entra numa 2ª onda
+   - Decisão aberta: começar só com Select single pra fechar o essencial, ou já entregar Select + Combobox single no mesmo bloco? Recomendo **começar só com Select single** — Combobox tem mais decisões de UX (tags, clear, loading states)
 
-Converse com o usuário sobre estas **antes** de começar a codar:
+2. **DataTable com TanStack Table**
+   - Por quê: M3 (Inbox) e M5 (Pipeline) vão precisar. Componente complexo que merece sessão dedicada
+   - Escopo: wrapper com sort, filter, pagination, virtualização opcional (tanstack-virtual), empty/loading states via primitives já existentes, column defs tipadas
+   - Decisão: densidade (compacta vs confortável), zebra-stripe sim/não, sticky header por default
 
-1. **Icon library.** Propor `lucide-react` como default (cobre 99% do que o CRM precisa, tree-shakeável, API consistente). Alternativas: continuar SVG inline (inviável em escala), `react-icons` (pesado), Heroicons (menos completo). Decisão influencia todos os componentes daqui pra frente
-2. **Framer Motion.** Instalar agora (`framer-motion`) pra ter `motion.div`/`AnimatePresence` disponíveis no shell. Usos imediatos: sidebar collapse, mobile drawer in/out, transições de página sutis. Entra como dep direta de `apps/web`
-3. **Rota raiz.** `/` deve redirecionar pra `/inbox`? (sugestão: sim, via `redirect('/inbox')` no `page.tsx` raiz). `/playground` continua acessível pra QA
+3. **Calendar / DatePicker**
+   - Por quê: a `/agenda` hoje é placeholder grid 7×5 sem lógica real. Entregar Calendar substitui o mock por algo funcional
+   - Escopo: wrapper do `react-day-picker` ou implementação própria com `date-fns`. Single date, date range, min/max, locale pt-BR
+   - Decisão: lib (day-picker é mais fácil, próprio dá mais controle estético)
 
-### Escopo concreto
+4. **ProgressBar + ScrollArea + ContextMenu** (small wins)
+   - Por quê: trio de primitivos Radix rápidos. ScrollArea é útil imediatamente (listas longas na inbox), ProgressBar pra import/upload futuro, ContextMenu pra right-click em cards de lead
+   - Escopo: 3 wrappers Radix thin, cva quando faz sentido
+   - Menor valor unitário, mas fecha pendências do checklist
 
-1. **Decisões → instalar deps:**
-   - `lucide-react` em `apps/web` (ou em `@blackhaus/ui` se for usar em primitivos — discutir)
-   - `framer-motion` em `apps/web`
-   - Se for usar ScrollArea na sidebar/content com scrollbar discreta, adicionar `@radix-ui/react-scroll-area` em `@blackhaus/ui`
+5. **Smoke visual em browser** (faça em qualquer sessão)
+   - Subir `pnpm dev` e validar shell em dark+light, mobile drawer, atalhos, transições, palette filtrando, **toasts aparecendo no canto com os tokens certos (borda, sombra, ícones coloridos por variante)**, Tabs underline vs segmented, Popover com arrow, Switch/Checkbox/Radio com foco visível
 
-2. **Layout base (`apps/web/src/app/(app)/layout.tsx`):**
-   - Route group `(app)` pra agrupar rotas autenticadas (sem auth real ainda — M2). Fora do grupo: `/playground`, `/` (redirect)
-   - Layout = grid com sidebar fixa (largura colapsável) + topbar fixo no topo do content + main scrollável
-   - Mobile: sidebar some, vira `MobileNav` (gaveta via Radix Dialog em modo lateral ou drawer próprio com Framer Motion)
+## Fluxo sugerido desta sessão
 
-3. **Sidebar (`packages/ui/src/components/shell/sidebar.tsx` — nova pasta `shell/`):**
-   - Logo Blackhaus no topo (pode ser wordmark simples — texto `font-display` bold + dot colorido; logomarca real fica pra depois)
-   - Estado `collapsed` (largura `w-60` expandido vs `w-14` colapsado). Toggle via botão no footer ou atalho `[` (decidir)
-   - Navegação principal com itens: **Inbox** (`MessageSquare`), **Pipeline** (`Columns3`), **Agenda** (`Calendar`), **Empreendimentos** (`Building2`), **HITL** (`Users`), **Gestão** (`LayoutDashboard`). Cada item: ícone + label. Quando collapsed, só ícone + tooltip (usa nosso `Tooltip`)
-   - Active state via `usePathname()` + comparação de prefixo
-   - Botão **"+ Novo"** destacado (primary) com DropdownMenu (lead, nota, etc. — itens mock)
-   - Footer: avatar do user (nome + organização), Settings gear, talvez theme toggle ou logout stub
-   - Collapse com `framer-motion` (largura + opacity dos labels)
-
-4. **Topbar (`packages/ui/src/components/shell/topbar.tsx`):**
-   - Esquerda: breadcrumbs ou `PageHeader` slot (o título da página atual — receber via context ou prop drilling)
-   - Centro: busca rápida (`Input` com `startSlot={<Search />}` + `endSlot={<Kbd>⌘K</Kbd>}`) — abre CommandPalette mock (stub por ora, CommandPalette real em sessão dedicada)
-   - Direita: Notificações (ícone `Bell` + badge de count), menu da organização (`DropdownMenu` com nome da org + "Trocar organização" mock), avatar do user
-   - Altura `h-14`, `border-b border-border-subtle`, `bg-bg-base/80 backdrop-blur`
-
-5. **PageHeader (`packages/ui/src/components/shell/page-header.tsx`):**
-   - Componente reutilizável: `title`, `description?`, `actions?` (slot à direita pra botões)
-   - Usado no topo de cada página placeholder
-
-6. **MobileNav:**
-   - Em mobile (`md:hidden`), substitui a sidebar por um botão `Menu` no topbar que abre um drawer (Radix Dialog em modo fullscreen lateral ou `Sheet` custom com Framer Motion). Mesma navegação, formato touch-friendly
-   - **Decisão:** fazer um `Sheet` primitivo baseado em Radix Dialog ou em motion + portal manual? Sugestão: wrapper em cima do nosso `Dialog` com variant `side="left|right"` e animação slide via className — thin e reaproveitável
-
-7. **Páginas placeholder:**
-   - `/inbox` — layout 3-column (`lista conversas | thread | painel lead`), cada coluna com `Skeleton` + borda. Título via `PageHeader`
-   - `/pipeline` — placeholder Kanban: 4-5 colunas horizontais com 2-3 `Card` mock em cada
-   - `/agenda` — placeholder calendário (grid 7 colunas × 5 linhas vazio, com `Skeleton` fino nos dias)
-   - `/empreendimentos` — grid de 6 `Card variant="interactive"` placeholder
-   - `/hitl` — placeholder fila (lista vertical de cards com status pendente)
-   - `/gestao` — placeholder dashboard (4 cards de KPI + 1 card grande de gráfico com `Skeleton`)
-   - Cada página: arquivo `page.tsx` simples + `PageHeader` + conteúdo mock. Sem lógica real
-
-8. **Rota raiz:**
-   - `apps/web/src/app/page.tsx` — `redirect('/inbox')`
-   - Ou: manter como landing mínima se preferir. **Discutir.**
-
-9. **Microinterações mínimas:**
-   - Sidebar collapse (width + labels fade) — Framer Motion
-   - Transição de página entre rotas do shell: fade + slide sutil (2-4px) via `AnimatePresence` + `usePathname()`
-   - Hover states já estão nos primitivos; confirmar consistência
-
-10. **Atalhos de teclado (stubs):**
-    - `⌘K` / `Ctrl+K` → abre CommandPalette mock (por ora, só um `Dialog` com um `Input` e texto "em breve")
-    - `g i` → `/inbox`, `g p` → `/pipeline`, `g a` → `/agenda`, `g e` → `/empreendimentos` (hook global `useKeyboardNav()`)
-    - `?` → dialog com lista de atalhos (usando `Kbd`)
-
-## O que **NÃO** fazer nesta sessão
-
-- **Não** implementar CommandPalette real com `cmdk` — só o stub via Dialog. CommandPalette merece sessão própria
-- **Não** implementar DataTable, Calendar real, Kanban real com DnD — tudo placeholder visual
-- **Não** adicionar Tabs, Toast (sonner), Popover, Select, Combobox ainda — pegar caso a caso nas próximas sessões
-- **Não** conectar em Supabase. Zero dados reais. Avatares e nomes mockados
-- **Não** implementar Auth — `(app)` route group é semântico, sem middleware por ora
-- **Não** mexer em textos de marketing / landing
-- **Não** refatorar primitivos existentes sem motivo claro
+1. Ler STATE.md + M1-design-system.md (check do checklist atual)
+2. **Apresentar as opções acima ao usuário em 3-5 bullets** e pedir pra ele escolher UMA (ou pedir outra direção)
+3. Depois de alinhado, apresentar plano curto (5-8 bullets) da tarefa escolhida
+4. Usar TodoWrite para rastrear
+5. Implementar seguindo padrão cva + Slot (ou Context interno quando aplicável), tokens-first, dark/light
+6. Validar (typecheck, lint, format, build)
+7. Atualizar STATE.md + checklist do M1 + sugerir commit
+8. Resumir em 3-5 frases
 
 ## Princípios (inalterados)
 
 - **Tokens primeiro.** Nunca hex hardcoded. Use classes Tailwind (`bg-brand-500`, `text-text-primary`, `shadow-elev-2`)
-- **TypeScript strict.** `VariantProps<typeof fooVariants>`, `forwardRef` onde faz sentido, `import type { ... }` (verbatimModuleSyntax ativo)
-- **Acessibilidade:** `focus-visible` com ring brand-500, ARIA correto, nav por teclado em tudo interativo. Sidebar links são `<Link>` do next — já são nav keyboard-friendly
-- **Dark mode default.** Cada peça nova testada em dark **e** light
-- **Radix-backed = thin wrappers.** DropdownMenu/Tooltip/Dialog já existentes usam esse padrão — reaproveitar, não duplicar
-- **Tokens signal não têm família `*-500`** — são cores diretas (`bg-success`, `text-success`). Só brand tem escala (400/500/600)
+- **TypeScript strict.** `forwardRef` onde faz sentido, `import type { ... }` (verbatimModuleSyntax ativo)
+- **Radix/cmdk-backed = thin wrappers.** Reexportar API, adicionar só estilos
+- **Dark mode default.** Testar em dark **e** light
+- **Tokens signal não têm família `*-500`** — são cores diretas (`bg-success`, `text-danger`)
+- **Componentes que consomem shell context** podem precisar de variant "Controlled" com props pra rodar fora do `ShellProvider` (ex.: `/playground`). Ver `command-palette.tsx` — dois exports delegando pro mesmo interno
+- **Variant via Context interno** é aceitável quando cva não encaixa (visuais completamente diferentes por variante, como Tabs). Ver `tabs.tsx`
 
-## Validações ao final
+## O que **NÃO** fazer
+
+- **Não** adicionar todos os primitivos restantes de uma vez — foco em UM, bem feito
+- **Não** reimplementar atalhos globais — `useKeyboardNav` já existe
+- **Não** mexer em primitivos existentes sem motivo claro
+- **Não** criar documentação `.md` adicional sem pedido explícito
+- **Não** esquecer de limpar `.next` se o build falhar com `PageNotFoundError: Cannot find module for page: /...` — é cache velho (ver "Importante" abaixo)
+
+## Follow-up técnico identificado (não urgente)
+
+- `apps/web/tsconfig.tsbuildinfo` está **tracked** (commitado lá atrás). Deveria estar no gitignore. Fix em qualquer sessão: adicionar `*.tsbuildinfo` no `.gitignore` raiz e `git rm --cached apps/web/tsconfig.tsbuildinfo`
+
+## Validações ao final (qualquer tarefa)
 
 - `pnpm typecheck` 4/4 ✓
 - `pnpm lint` sem erros novos
-- `pnpm format:check` ✓
-- `pnpm build` ✓ — conferir que o tamanho first-load não estourou (meta: < 250 kB por rota do shell)
-- `pnpm dev` → navegar por todas as rotas `/inbox`, `/pipeline`, `/agenda`, `/empreendimentos`, `/hitl`, `/gestao`, colapsar sidebar, alternar tema, testar `⌘K` e `g i/p/a/e`
-- Responsivo: redimensionar pra mobile, MobileNav abre/fecha
+- `pnpm format:check` ✓ (rodar `pnpm format` se necessário)
+- `pnpm build` ✓ — conferir tamanho (cada primitivo adiciona ~1-3 kB)
+- `pnpm dev` — smoke visual em dark **e** light, testar a feature nova + regressão no shell
 - Nenhum `any`, nenhum hex hardcoded
-
-## Stack desta etapa (deltas)
-
-Adicionar a `apps/web`:
-
-- `lucide-react` (icon library)
-- `framer-motion` (microinterações)
-
-Possivelmente a `@blackhaus/ui`:
-
-- `@radix-ui/react-scroll-area` (se for usar scroll interno na sidebar com scrollbar discreta — avaliar)
-
-Nada mais.
-
-## Como começar
-
-1. Ler STATE.md + seção 4 do M1 + design-system.md
-2. Rodar `pnpm dev` e validar visualmente o `/playground` atual (smoke dark + light) — se algo estiver quebrado, priorizar fix antes de avançar
-3. **Levantar as decisões obrigatórias** (icon library, Framer Motion, redirect raiz) — esperar confirmação do usuário
-4. Apresentar plano em 6-10 bullets pro usuário confirmar
-5. Usar TodoWrite para rastrear progresso
-6. Ordem sugerida: deps → PageHeader (reutilizado em todas as páginas) → Sidebar (desktop) → Topbar → Layout `(app)` → MobileNav → páginas placeholder (do mais simples pro mais complexo: `/gestao` → `/empreendimentos` → `/hitl` → `/agenda` → `/pipeline` → `/inbox`) → rota raiz (redirect) → atalhos de teclado → showcase do `/playground` (opcional: adicionar PageHeader lá)
-7. Validar (typecheck, lint, format, build, smoke navegacional)
-8. Atualizar STATE.md e marcar itens correspondentes em [docs/milestones/M1-design-system.md](docs/milestones/M1-design-system.md)
-9. Sugerir commit no padrão `feat(m1): application shell + paginas placeholder`
-10. Resumir em 3–5 frases o que foi feito + próximo passo (provavelmente CommandPalette real com cmdk ou primitivos complementares Tabs/Toast/Switch/Checkbox)
 
 ## Importante
 
 - Comandos rodam em **Windows + bash** (Git Bash). Sintaxe Unix (`/dev/null`, forward slashes)
 - Working directory: `c:\Users\Eros\Documents\blackhaus`
-- **Supabase é remoto linkado**, sem Docker local. Não tentar `supabase start`. Nesta sessão você nem toca em Supabase, mas vale lembrar
-- `.claude/settings.local.json` e `.claude/scheduled_tasks.lock` estão no `.gitignore` — não tentar commitar
-- Branch ativa é `main`, pushada para `origin` (GitHub `erosborba/blackhaus`). **Nunca fazer `git push --force`**. Commit local, peça confirmação antes de push
-- **Se o dev server der erro 500 com `__webpack_modules__[moduleId] is not a function`**, é cache velho do `.next` (ficou conhecido na sessão anterior após adicionar deps Radix). Fix: `netstat -ano | grep :3000 | grep LISTENING` → `taskkill //PID <pid> //F` → `rm -rf apps/web/.next` → `pnpm dev`
+- **Supabase é remoto linkado**, sem Docker local. Não tentar `supabase start`. Não toca em Supabase nesta sessão
+- `.claude/settings.local.json` e `.claude/scheduled_tasks.lock` estão no `.gitignore`
+- Branch ativa é `main`. Commit `697ca92` (bloco form+feedback) está local, **ainda não pushado** — confirmar com o usuário antes de `git push`. **Nunca fazer `git push --force`**
+- **CRÍTICO — segredos:** `.env.example` tem só nomes com `=` vazio. Secrets reais **só** em `.env.local` (gitignored). GitHub secret scanning ativo bloqueia push se detectar
+- **Se o dev server der erro 500 com `__webpack_modules__[moduleId] is not a function`, ou o build falhar com `PageNotFoundError: Cannot find module for page: /playground`**, é cache velho do `.next`. Fix: `rm -rf apps/web/.next` → rebuild. (Aconteceu na sessão 5 — primeiro `pnpm build` falhou, limpeza resolveu)
+- **Ícones via `lucide-react`** em `apps/web`. No DS só entra ícone se virar parte essencial de um primitivo (ex.: close do Dialog, check do Checkbox, lupa do CommandInput — tudo SVG inline)
 - Se a documentação colidir com a realidade, **abra um ADR novo** em vez de alterar silenciosamente
 - Se algo não estiver claro, pergunte antes de assumir
