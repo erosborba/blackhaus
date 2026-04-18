@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { CommandPaletteControlled } from '../../components/shell/command-palette';
 import {
   Avatar,
   AvatarGroup,
@@ -67,6 +68,7 @@ export function ComponentsShowcase() {
   const [errorValue, setErrorValue] = useState('email@invalido');
   const [notify, setNotify] = useState(true);
   const [compact, setCompact] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
     <TooltipProvider delayDuration={300}>
@@ -387,6 +389,20 @@ export function ComponentsShowcase() {
               </CardBody>
             </Card>
           </div>
+        </Section>
+
+        {/* CommandPalette */}
+        <Section title="CommandPalette">
+          <SubSection title="Palette com cmdk (busca fuzzy, grupos, atalhos)">
+            <Button variant="secondary" onClick={() => setPaletteOpen(true)}>
+              Abrir palette
+            </Button>
+            <span className="inline-flex items-center gap-1 text-xs text-text-tertiary">
+              No app real abre com <Kbd>⌘</Kbd>
+              <Kbd>K</Kbd>
+            </span>
+          </SubSection>
+          <CommandPaletteControlled open={paletteOpen} onOpenChange={setPaletteOpen} />
         </Section>
 
         {/* Spinner */}

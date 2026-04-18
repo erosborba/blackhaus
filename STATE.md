@@ -8,10 +8,31 @@
 ## 📍 Onde estamos
 
 **Milestone ativo:** `M1 — Design System & Application Shell`
-**Status do milestone:** 🟡 Em andamento (shell navegável + 6 páginas placeholder prontos; componentes complexos pendentes)
-**Última sessão:** 2026-04-18 (sessão 3)
+**Status do milestone:** 🟡 Em andamento (shell navegável + CommandPalette real; ainda faltam primitivos complementares e DataTable/Calendar)
+**Última sessão:** 2026-04-18 (sessão 4)
 
 ## ✅ Última tarefa concluída
+
+**M1 — CommandPalette real com `cmdk`** ✅
+
+- **Dep nova em `@blackhaus/ui`:** `cmdk@^1.1.1`
+- **Primitivo [Command](packages/ui/src/components/primitive/command.tsx)** em `@blackhaus/ui`: thin wrapper do `cmdk` seguindo o padrão Radix (forwardRef, `cn()`, sem esconder API). Exporta `Command`, `CommandInput` (com ícone de lupa SVG embutido + border bottom), `CommandList` (max-h 420px, overflow-y-auto), `CommandEmpty`, `CommandGroup` (com estilização do `[cmdk-group-heading]` via child selector), `CommandItem` (`data-[selected=true]:bg-bg-hover`), `CommandSeparator`, `CommandShortcut` (span `ml-auto` pra alinhar `Kbd` à direita). Tipos exportados (`CommandProps`, `CommandItemProps`, etc.)
+- **Componente de produto [CommandPalette](apps/web/src/components/shell/command-palette.tsx)** em `apps/web`: dois exports — `CommandPalette` (consome `useShell()` direto, usado no `AppShell`) e `CommandPaletteControlled` (recebe `open`/`onOpenChange` + callbacks opcionais, usado no `/playground` onde não há `ShellProvider`). Ambos delegam pro mesmo `CommandPaletteContent` interno, evitando condicional de hook
+- **Grupos implementados:**
+  - **Navegação** (6 items de `NAV_ITEMS`): onSelect → `router.push(href)` + fecha. `Kbd` à direita dos items com shortcut (`g i`, `g p`, etc.)
+  - **Criar** (mocks): Novo lead, Nova nota, Nova visita — `console.log` por ora (Toast entra quando sonner for adicionado)
+  - **Ajustes:** Alternar tema (via `useTheme` de `next-themes`), Recolher/expandir sidebar (label dinâmico), Mostrar atalhos (abre `ShortcutsDialog`)
+  - **Buscar** (placeholders disabled): "Buscar em leads…", "Buscar em empreendimentos…" com badge "Em breve"
+- **Reset do input ao fechar:** `useEffect` zera `inputValue` quando `open` vira false (filtragem recomeça limpa na próxima abertura)
+- **Fonte única de atalhos:** `useKeyboardNav` continua único registrante de shortcuts globais. A palette só **exibe** os atalhos (readonly)
+- **Stub removido:** `command-palette-stub.tsx` deletado. `AppShell` agora importa `CommandPalette`
+- **Showcase no `/playground`:** seção "CommandPalette" com botão "Abrir palette" controlado por `useState` local + `CommandPaletteControlled`
+- **Ícones:** `lucide-react` em todos os items (`Plus`, `FileText`, `CalendarPlus`, `SunMoon`, `PanelLeft`, `Keyboard`, `Search`) + ícones da nav herdados de `NAV_ITEMS`
+- **Decisão UX:** width `max-w-xl` (576px, mantido do stub), altura `max-h-[420px]` no `CommandList` (menor que o stub pra não estourar viewport)
+- **A11y:** `DialogTitle`/`DialogDescription` `sr-only` pra satisfazer Radix; `cmdk` já dá ARIA correto (setas, Enter, Esc built-in)
+- Validações: `pnpm typecheck` 4/4 ✓, `pnpm lint` ✓ (1 warning pré-existente), `pnpm format:check` ✓, `pnpm build` ✓ — rotas do shell passaram de 144 kB → **149 kB first-load** (+5 kB pelo cmdk), `/playground` 151 kB → **159 kB**
+
+## ✅ Tarefa concluída na sessão anterior
 
 **M1 — Application Shell + páginas placeholder + atalhos de teclado** ✅
 
@@ -66,14 +87,16 @@
 
 ## ⏭️ Próxima tarefa
 
-**M1 — CommandPalette real com `cmdk` + primitivos complementares.**
+**M1 — Primitivos complementares e/ou componentes complexos.**
 
 Próximos candidatos (ordem sugerida):
-1. **CommandPalette real com `cmdk`** — substituir o stub atual. Ações mock: ir para rota X, criar lead, buscar empreendimento, abrir atalhos. Deve consumir `NAV_ITEMS` existente para evitar duplicação
-2. **Primitivos complementares:** Textarea (auto-grow), Checkbox/Radio/Switch, Tabs (segmented + underline), Toast com `sonner`, Popover, EmptyState, ProgressBar. Pegar caso a caso conforme necessidade
-3. **ScrollArea do Radix** — decidir se vale a pena para a sidebar/content quando listas crescerem (atualmente usando `overflow-y-auto` nativo)
-4. **Componentes complexos (depois):** DataTable (TanStack), Calendar/DatePicker (substituir placeholder de agenda)
-5. **Smoke visual pendente:** subir `pnpm dev` e validar o shell em dark+light, mobile drawer, atalhos de teclado, transições entre rotas. Typecheck+lint+format+build fecharam mas checagem em browser não foi feita nesta sessão
+1. **Toast com `sonner`** — primeiro caso concreto: dar feedback visível aos items "Criar" da palette (hoje só `console.log`). Ganha utilidade imediata em todas as mutations futuras
+2. **Form primitives:** Textarea (auto-grow), Checkbox, Radio, Switch — necessários pra formulários de lead/empreendimento em M5
+3. **Tabs** (segmented + underline) — útil pra painéis de detalhe (ex.: painel do lead na inbox)
+4. **Popover** — base pra filtros, pickers pequenos e menus contextuais
+5. **EmptyState** — padronizar ilustração + título + texto + CTA antes de M3 começar a mostrar estados vazios reais
+6. **Componentes complexos:** DataTable (TanStack) e Calendar/DatePicker (substitui placeholder de `/agenda`)
+7. **Smoke visual pendente (ainda):** subir `pnpm dev` e validar o shell em dark+light, mobile drawer, atalhos de teclado, transições entre rotas + **palette nova** (filtro por "pipe", Enter navega, Esc fecha, alternar tema, shortcuts à direita)
 
 Ver checklist em [docs/milestones/M1-design-system.md](docs/milestones/M1-design-system.md).
 
@@ -104,7 +127,7 @@ Nenhum bloqueio. Decisões resolvidas em 2026-04-18.
 
 ```
 M0  Fundações & Planejamento      🟢 ██████████ 100%
-M1  Design System & Shell         🟡 ██████░░░░ 60%
+M1  Design System & Shell         🟡 ███████░░░ 70%
 M2  Auth, Org, Multi-tenant       ⚪ ░░░░░░░░░░ 0%
 M3  Inbox conversacional (core)   ⚪ ░░░░░░░░░░ 0%
 M4  IA atendente + RAG empreend.  ⚪ ░░░░░░░░░░ 0%
@@ -145,6 +168,8 @@ M8  Painel do gestor + Analytics  ⚪ ░░░░░░░░░░ 0%
 - **Sheet próprio** baseado em `@radix-ui/react-dialog` direto (não no wrapper exportado pelo DS) porque precisa de `Content asChild forceMount` para compor com `motion.div`. Por isso `apps/web` tem `@radix-ui/react-dialog` como dep direta apesar do `@blackhaus/ui` também usar. Versão casada (`^1.1.6`)
 - **Atalhos de teclado** consomem `window.addEventListener('keydown', ...)` global no `AppShell` via hook. Filtram elementos de typing (INPUT/TEXTAREA/contentEditable) e ignoram com modifiers exceto para `⌘K`. Dupla-tecla `g <letra>` usa janela de 1s via `useRef`
 - **localStorage para sidebar collapsed:** key `blackhaus.sidebar.collapsed` (`'0'` / `'1'`). Leitura em `useEffect` (não no initialState) para evitar hydration mismatch
+- **CommandPalette tem dois exports** para evitar violação das regras de hooks: `CommandPalette` consome `useShell()` (usado dentro do `AppShell`) e `CommandPaletteControlled` recebe props (usado no `/playground`, onde não existe `ShellProvider`). Ambos delegam pro mesmo `CommandPaletteContent`. Padrão replicável se precisarmos de mais componentes que opcionalmente consomem contexto do shell
+- **`cmdk` group heading** estiliza via child selector `[&_[cmdk-group-heading]]:...` no `CommandGroup` — `cmdk` renderiza a heading como elemento filho automático, diferente do padrão Radix de componentes nomeados
 
 ## 🔗 Atalhos úteis
 

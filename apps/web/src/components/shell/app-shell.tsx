@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { TooltipProvider } from '@blackhaus/ui';
 import { useKeyboardNav } from '../../hooks/use-keyboard-nav';
-import { CommandPaletteStub } from './command-palette-stub';
+import { CommandPalette } from './command-palette';
 import { MobileNav } from './mobile-nav';
 import { PageTransition } from './page-transition';
 import { ShellProvider } from './shell-context';
@@ -23,7 +23,7 @@ function ShellInner({ children }: { children: ReactNode }) {
           <PageTransition>{children}</PageTransition>
         </main>
       </div>
-      <CommandPaletteStub />
+      <CommandPalette />
       <ShortcutsDialog />
     </div>
   );

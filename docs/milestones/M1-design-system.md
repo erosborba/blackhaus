@@ -11,7 +11,7 @@
 - [ ] Storybook (ou rota `/playground`) com 20+ componentes
 - [ ] Layout autenticado funcional (sidebar + topbar + content area)
 - [ ] Navegação entre páginas placeholder (Inbox, Pipeline, Agenda, Empreendimentos, Gestão)
-- [ ] Command palette ⌘K abre, busca em ações mock
+- [x] Command palette ⌘K abre, busca em ações mock
 - [ ] Dark mode + light mode funcionam, tokens consistentes
 - [ ] Responsivo (mobile collapsa sidebar, navegação por gaveta)
 - [ ] Microinterações implementadas (transição de páginas, hover states)
@@ -47,7 +47,7 @@
 - [x] **Spinner** (SVG, sizes sm/md/lg, currentColor); **ProgressBar** pendente
 
 ### 3. Componentes complexos
-- [ ] **CommandPalette** (cmdk) com ações mock
+- [x] **CommandPalette** (cmdk) com ações mock — primitivo `Command` em `@blackhaus/ui` + `CommandPalette`/`CommandPaletteControlled` em `apps/web`
 - [ ] **DataTable** com TanStack Table — sort, filter, pagination, virtualização
 - [ ] **Calendar / DatePicker** — agenda usará depois
 
@@ -74,7 +74,7 @@
 - [ ] Toast in/out _(depende de Toast primitivo, ainda não feito)_
 
 ### 7. Atalhos de teclado
-- [x] `⌘K` / `Ctrl+K` — abre CommandPalette stub
+- [x] `⌘K` / `Ctrl+K` — abre CommandPalette
 - [x] `g i` / `g p` / `g a` / `g e` / `g h` / `g g` — navegação
 - [x] `?` — dialog de atalhos
 - [x] `[` — toggle sidebar collapse

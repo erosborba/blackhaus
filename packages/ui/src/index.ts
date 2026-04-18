@@ -85,3 +85,20 @@ export {
   DialogClose,
   type DialogContentProps,
 } from './components/primitive/dialog';
+export {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+  CommandSeparator,
+  CommandShortcut,
+  type CommandProps,
+  type CommandInputProps,
+  type CommandListProps,
+  type CommandEmptyProps,
+  type CommandGroupProps,
+  type CommandItemProps,
+  type CommandSeparatorProps,
+} from './components/primitive/command';
